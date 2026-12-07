@@ -7,10 +7,25 @@
   <meta name="description" content="MOIST compares soil sensor readings with editable thresholds and estimates irrigation refill depth and run time.">
   <title>MOIST</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123b32'/%3E%3Cpath d='M32 10C25 22 17 29 17 40a15 15 0 0030 0C47 29 39 22 32 10' fill='%23a9dcb8'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="engine.js"></script>
-  <script defer src="app.js"></script>
-  <script defer src="i18n.js"></script>
+  <style>
+:root{--forest:#123b32;--green:#236c50;--mint:#d9eadc;--lime:#c9df9a;--ink:#182c26;--muted:#5f7069;--line:#dce4de;--bg:#f3f6f3;--paper:#fff;--amber:#935b10;--amber-bg:#fff4df;--red:#a13c32;--red-bg:#fff0ed;--shadow:0 6px 28px #1c3d2710;font-size:16px;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:25px}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}button,input,select{font:inherit}button,a,input,select,summary{touch-action:manipulation}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}a{color:var(--green)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #68a183;outline-offset:4px}input:focus,select:focus{outline:2px solid #6c9f83;outline-offset:1px;border-color:#568d6d}button{transition:background .15s,border-color .15s}input,select{width:100%;min-width:0;height:44px;border:1px solid #cbd6cf;border-radius:7px;background:white;color:var(--ink);padding:9px 11px}input[type=radio],input[type=checkbox]{width:17px;height:17px;accent-color:var(--green);padding:0;flex-shrink:0}select{appearance:none;padding-right:35px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10'%3E%3Cpath d='m2 2 5 5 5-5' fill='none' stroke='%2353695a' stroke-width='1.7'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}input:disabled{background:#edf1ee;color:#5e6c63}label{display:block;font-size:.875rem;font-weight:600;color:#374e42}.field{min-width:0}.field label{margin-bottom:6px}.unit-field{position:relative}.unit-field input{padding-right:52px}.unit-field .unit{position:absolute;right:12px;top:12px;font-size:.8125rem;font-weight:500;color:var(--muted);pointer-events:none}.field-note,.help{font-size:.875rem;color:var(--muted);margin:8px 0 0;line-height:1.5}.muted{color:var(--muted)}.skip-link{position:absolute;top:-60px;left:16px;background:white;padding:10px;z-index:20}.skip-link:focus{top:8px}.topbar{background:var(--forest);color:white;max-width:none;padding:22px max(28px,calc((100vw - 1264px)/2));display:flex;align-items:center;gap:30px;border-bottom:1px solid #315348}.brand{display:flex;align-items:center;gap:10px;line-height:1.15;text-decoration:none;color:#dcf0c8;font-size:1.12rem;font-weight:750;letter-spacing:.1em}.brand svg{width:34px;height:38px}.brand-sub{display:block;font-size:.75rem;letter-spacing:.08em;font-weight:400;color:#c1d4c7;margin-top:6px}.topbar nav{display:flex;gap:27px;margin-left:auto}.topbar nav a{text-decoration:none;color:#d7e5da;font-size:.875rem}.topbar nav a:hover{color:white}.button{padding:11px 18px;background:var(--forest);color:#fff;border:1px solid var(--forest);border-radius:7px;font-weight:600;font-size:.875rem;display:inline-flex;align-items:center;justify-content:center;gap:8px}.button:hover{background:#205442}.button.light{background:transparent;border-color:#6e9180;color:white}.button.light:hover{background:#245342}.button.outline{background:white;border-color:#bdcec2;color:var(--forest)}.button.outline:hover{background:#edf4ef}.button.compact{padding:9px 14px}.text-button{border:0;background:transparent;color:var(--green);font-size:.875rem;font-weight:650;padding:7px 9px;border-radius:5px}.text-button:hover{background:#e0ece3}.hero{background:var(--forest);color:white;display:grid;grid-template-columns:1.45fr 1fr;gap:65px;padding:46px max(28px,calc((100vw - 1264px)/2)) 48px;align-items:center}.eyebrow,.section-kicker{font-size:.75rem;font-weight:750;letter-spacing:.12em}.eyebrow{color:#bdd29c;margin:0 0 15px}h1{font-size:clamp(2rem,3.5vw,2.9rem);line-height:1.13;font-weight:600;letter-spacing:-.04em;margin:0 0 18px}h1 span{color:#d1e5b1}.lede{font-size:1rem;line-height:1.75;color:#d0dfd5;max-width:610px;margin:0}.hero-pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}.hero-pills span{font-size:.8125rem;border:1px solid #4f6c58;border-radius:5px;padding:5px 10px;color:#dce9d7}.hero-visual{text-align:center;max-width:405px;justify-self:end}.hero-visual svg{width:100%;display:block}.hero-visual>span{font-size:.8125rem;color:#adccb5;letter-spacing:.025em}main>.workspace-heading,main>.mode-switch,main>.example-strip,main>.calculator-grid,main>.reference-section,main>.method-section{max-width:1264px;margin-left:auto;margin-right:auto}.workspace-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;padding-top:36px;padding-bottom:18px}.section-kicker{color:var(--green)}h2{font-size:1.5rem;line-height:1.3;letter-spacing:-.025em;font-weight:650;margin:7px 0 0}.privacy-note{font-size:.8125rem;color:var(--muted);padding-bottom:3px}.mode-switch{display:flex;border:1px solid var(--line);border-radius:11px;background:white;padding:5px;gap:5px}.mode-switch>button{background:white;border:1px solid transparent;display:flex;align-items:center;gap:12px;text-align:left;color:var(--muted);padding:16px 22px;border-radius:7px;flex:1;min-width:0;font-weight:650}.mode-switch>button[aria-selected=true]{background:#eaf2e9;border-color:#b8d0bb;color:var(--forest)}.mode-switch svg{width:25px;height:30px;fill:none;stroke:currentColor;stroke-width:1.5;flex-shrink:0}.mode-switch small{display:block;color:var(--muted);font-size:.8125rem;font-weight:400;margin-top:2px}.method-check{display:none;border-radius:50%;background:var(--green);color:white;align-items:center;justify-content:center;font-size:.75rem;width:20px;height:20px;margin-left:auto;flex-shrink:0}.mode-switch [aria-selected=true] .method-check{display:flex}.example-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:14px;font-size:.875rem;color:var(--muted)}.example-strip>div{display:flex;flex-shrink:0;gap:5px}.calculator-grid{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(350px,1fr);gap:24px;align-items:start}.input-column{min-width:0}.card{background:white;border:1px solid var(--line);border-radius:10px;margin-bottom:18px;overflow:hidden;box-shadow:0 1px 2px #14372003}.card-heading{padding:20px 24px 0;display:flex;align-items:center;gap:10px}.card-heading h3{font-size:1.075rem;font-weight:650;margin:0;letter-spacing:-.01em}.card-heading .tag{margin-left:auto}.card-body{padding:18px 24px 23px}.tag{font-size:.75rem;color:var(--green);background:#eaf2eb;padding:3px 8px;border-radius:4px;font-weight:600}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}.fields.three{grid-template-columns:repeat(3,minmax(0,1fr))}.fields.four{grid-template-columns:repeat(4,minmax(0,1fr))}.fields+.fields{margin-top:17px}.full{grid-column:1/-1}.divider{height:1px;background:var(--line);margin:19px 0}.inline-note{font-size:.875rem;background:#f0f5ef;border-radius:7px;padding:11px 13px;color:#45634e;margin:14px 0 0}.inline-note.amber{background:var(--amber-bg);color:var(--amber)}.checkbox-label{display:flex;align-items:center;gap:9px;font-size:.875rem;font-weight:500}.subheading{font-size:.875rem;font-weight:650;margin:16px 0 8px}.property-stats{display:flex;justify-content:space-between;gap:16px;background:#f3f6f2;border:1px solid #e1e8de;border-radius:7px;padding:10px 14px;margin-top:14px;font-size:.875rem;color:#4c6251}.property-stats strong{color:var(--ink)}.sensor-row{display:grid;grid-template-columns:28px 1fr 1.25fr;gap:12px;align-items:end;padding:14px 0;border-bottom:1px solid #edf0ed}.sensor-row:last-child{border-bottom:0}.sensor-select{align-self:center;display:flex;justify-content:center;padding-top:24px}.sensor-row.selected{position:relative}.sensor-number{font-size:.75rem;color:var(--muted);font-weight:700}.sensor-row label{font-size:.8125rem}.sensor-tools{display:flex;justify-content:space-between;gap:10px;margin-top:12px}.remove-button{border:0;background:transparent;color:#7b6253;font-size:.8125rem;padding:5px 7px;border-radius:4px}.remove-button:hover{background:#faf0ea}.layer-card{border:1px solid var(--line);border-radius:8px;padding:14px 15px;margin:12px 0;background:#fcfdfb}.layer-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px;gap:12px}.layer-top strong{font-size:.875rem}.layer-top span{font-size:.8125rem;color:var(--muted)}.layer-card .fields{gap:12px}.layer-card .fields.three{margin-top:12px}.layer-card .field label{font-size:.8125rem}.layer-derivation{font-size:.8125rem;color:var(--muted);margin-top:9px}.optional-section>summary{list-style:none;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;font-weight:650;font-size:1.075rem;cursor:pointer}.optional-section>summary::after,.reference-item>summary::after,.technical>summary::after{content:'+';font-size:1.35rem;font-weight:400}.optional-section[open]>summary::after,.reference-item[open]>summary::after,.technical[open]>summary::after{content:'−'}.optional-section>summary::-webkit-details-marker,.reference-item>summary::-webkit-details-marker,.technical>summary::-webkit-details-marker{display:none}.optional-section .card-body{padding-top:0}.result-column{position:sticky;top:20px}.result-card{border:1px solid #bdcec2;border-radius:11px;background:white;overflow:hidden;box-shadow:var(--shadow)}.result-status{padding:22px 24px;background:var(--amber-bg);border-bottom:1px solid #ecd9b5;color:var(--amber)}.result-status.monitor{background:#e7f2e8;color:#255c3c;border-color:#cedfcf}.result-status.incomplete{background:#f0f3f1;color:#596b60;border-color:#d5ddd7}.status-eyebrow{font-size:.75rem;font-weight:750;letter-spacing:.09em;display:flex;align-items:center;gap:6px}.status-eyebrow svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8}.result-status h3{font-size:1.35rem;letter-spacing:-.025em;line-height:1.3;margin:10px 0 7px;font-weight:650}.result-status p{font-size:.875rem;margin:0;line-height:1.65}.result-inner{padding:20px 24px}.reading-compare{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px}.reading-compare>div+div{border-left:1px solid var(--line);padding-left:20px}.metric-label{font-size:.8125rem;color:var(--muted);display:block;margin-bottom:4px}.metric-value{font-size:2rem;line-height:1.2;font-weight:600;letter-spacing:-.04em}.metric-value small{font-size:.875rem;font-weight:500;letter-spacing:0;color:var(--muted)}.comparison-chart{margin-top:14px}.chart-scale{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-top:8px}.bar-track{height:13px;background:#e7eee8;position:relative;border-radius:5px;overflow:visible}.bar-fill{height:100%;background:#719b72;border-radius:5px;min-width:0}.bar-fill.due{background:#d6a353}.bar-trigger{height:25px;position:absolute;top:-6px;border-left:2px solid var(--forest)}.bar-legend{font-size:.8125rem;display:flex;justify-content:space-between;color:var(--muted);gap:10px;margin-top:8px}.legend-line{width:9px;height:12px;display:inline-block;border-left:2px solid var(--forest);vertical-align:-2px}.profile-heading{font-size:.875rem;font-weight:650;margin:21px 0 9px}.profile-row{display:grid;grid-template-columns:60px 1fr 68px;gap:10px;align-items:center;margin:12px 0;font-size:.8125rem}.profile-row .bar-track{height:8px}.profile-row>span:last-child{text-align:right;color:#50624f}.profile-caption{font-size:.8125rem;color:var(--muted);margin-top:12px}.mini-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 0}.mini-metrics>div{border:1px solid var(--line);border-radius:6px;padding:10px}.mini-metrics strong{display:block;font-size:1.1rem;font-weight:600}.result-subtitle{font-size:.8125rem;font-weight:650;letter-spacing:.065em;color:var(--green);margin:0 0 14px}.plan-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.plan-metrics .metric-value{font-size:1.6rem}.plan-metrics .metric-label{font-size:.75rem}.plan-metrics .metric-value small{display:block;font-size:.8125rem;margin-top:3px}.plan-section{border-top:1px solid var(--line);padding:20px 24px 22px;background:#fbfcfa}.plan-caption{font-size:.8125rem;color:var(--muted);line-height:1.6;margin:14px 0 0}.no-plan{padding:13px 14px;background:#edf3ee;border-radius:7px;font-size:.875rem;color:#4e6554;line-height:1.7}.result-actions{padding:0 24px 21px;display:flex;gap:10px}.result-actions button{flex:1}.alert-list{padding:0 24px 18px}.alert{font-size:.8125rem;color:#7b5821;border-left:3px solid #cfad6a;background:#fff8ea;padding:10px 12px;margin-top:10px;border-radius:0 5px 5px 0}.alert.error{color:var(--red);background:var(--red-bg);border-color:#d28479}.guide-note{display:flex;align-items:start;gap:9px;padding:16px 5px;color:var(--muted);font-size:.8125rem}.guide-note svg{flex-shrink:0;width:18px;height:18px;fill:none;stroke:#718675;stroke-width:1.5;margin-top:2px}.guide-note p{margin:0;line-height:1.65}.guide-note strong{color:#3b5042}.reference-section{padding-top:40px;margin-top:12px;border-top:1px solid var(--line)}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:50px;margin-bottom:22px}.section-heading p{font-size:.875rem;color:var(--muted);max-width:430px;margin:0}.reference-item{border:1px solid var(--line);border-radius:8px;background:white;margin:12px 0;overflow:hidden}.reference-item>summary{padding:18px 22px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:600;list-style:none}.summary-sub{font-size:.8125rem;font-weight:400;color:var(--muted);margin-left:14px}.table-wrap{overflow-x:auto;padding:0 22px 20px}table{border-collapse:collapse;width:100%;font-size:.875rem;text-align:left;white-space:nowrap}th{font-size:.8125rem;font-weight:600;background:#f0f5ef;color:#49624c}th,td{border-bottom:1px solid #e6ece5;padding:11px 13px}td:first-child,th:first-child{padding-left:12px}tr.highlight td{background:#edf4e9}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}.table-note{font-size:.8125rem;color:var(--muted);margin:12px 0 0;white-space:normal}.method-section{padding:42px 0 45px}.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin:26px 0 23px}.method-grid article{min-width:0}.method-grid h3{font-size:1.1rem;margin:14px 0 10px;font-weight:650}.method-grid p{font-size:.875rem;line-height:1.8}.method-icon{display:inline-block;padding:7px 10px;color:var(--forest);background:#e2eddf;border:1px solid #d0decb;border-radius:6px;font-size:.8125rem;font-weight:650}.formula{font-size:.875rem;font-family:ui-monospace,SFMono-Regular,monospace;padding:13px 16px;background:#e6eee4;border:1px solid #d6e2d1;border-radius:6px;color:#36533c;overflow-wrap:anywhere}.technical{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.technical>summary{list-style:none;font-size:.875rem;font-weight:600;display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:16px 0;gap:12px}.details-body{font-size:.875rem;color:#506455;line-height:1.8;padding-bottom:15px}.details-body>p:first-child{margin-top:0}.resource-links{padding-left:21px}.resource-links li{margin:6px 0}footer{background:#e7eee6;border-top:1px solid #d8e1d7;padding:24px max(28px,calc((100vw - 1264px)/2));display:flex;gap:25px;justify-content:space-between;align-items:center;font-size:.8125rem;color:#5a705d}.footer-brand{font-size:.875rem;letter-spacing:.1em;font-weight:700;color:var(--forest)}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:20;background:var(--forest);color:#fff;border-radius:7px;padding:12px 19px;font-size:.875rem;box-shadow:var(--shadow);max-width:90vw}.noscript{padding:20px;background:#fff4df;font-weight:600}.empty-illustration{padding:12px 0;text-align:center;color:#8b9c8e;font-size:2rem}.print-only{display:none}
+@media(min-width:1440px){.hero{grid-template-columns:minmax(0,720px) minmax(0,480px);justify-content:center}}@media(max-width:1320px){main>.workspace-heading,main>.mode-switch,main>.example-strip,main>.calculator-grid,main>.reference-section,main>.method-section{margin-left:28px;margin-right:28px}.calculator-grid{grid-template-columns:minmax(0,1.45fr) minmax(340px,1fr);gap:20px}}@media(max-width:1000px){.hero{gap:25px}.hero-visual{max-width:310px}.calculator-grid{grid-template-columns:minmax(0,1.25fr) minmax(315px,1fr)}.card-body{padding:17px 18px 20px}.card-heading{padding:19px 18px 0}.optional-section>summary{padding:18px}.result-inner,.result-status{padding:20px}.plan-section{padding:18px 20px}.result-actions{padding:0 20px 20px}.fields.four{grid-template-columns:1fr 1fr}.topbar nav{gap:18px}.topbar{gap:20px}}@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:32px;padding-bottom:32px}.hero-visual{display:none}.hero-copy{max-width:650px}.topbar nav a:last-child{display:none}.calculator-grid{grid-template-columns:1fr}.result-column{position:static}.mode-switch>button{padding:14px}.privacy-note{display:none}.example-strip{align-items:start}.example-strip>span{max-width:65%}.reading-compare .metric-value{font-size:2rem}.result-inner{padding:22px 24px}.result-status{padding:22px 24px}.plan-section{padding:22px 24px}.section-heading{align-items:start;gap:20px}.section-heading p{max-width:48%}.method-grid{gap:25px}.result-actions{padding:0 24px 22px}.reference-section{padding-top:32px}footer{flex-wrap:wrap;gap:12px}.result-column .guide-note{padding-bottom:0}}@media(max-width:540px){.topbar{padding:17px 18px;gap:16px}.topbar nav{display:none}.topbar .button{margin-left:auto;padding:8px 10px;font-size:.8125rem}.brand{font-size:.95rem;gap:7px}.brand-sub{font-size:.6875rem}.brand svg{width:27px}.hero{padding:29px 20px 30px}h1{font-size:2.15rem}.eyebrow{font-size:.6875rem;letter-spacing:.1em}.lede{font-size:.9375rem}.hero-pills{gap:6px}.hero-pills span{font-size:.75rem;padding:4px 7px}main>.workspace-heading,main>.mode-switch,main>.example-strip,main>.calculator-grid,main>.reference-section,main>.method-section{margin-left:16px;margin-right:16px}.workspace-heading{padding-top:26px}h2{font-size:1.35rem}.mode-switch{padding:4px;gap:3px}.mode-switch>button{padding:11px 9px;gap:7px;font-size:.875rem;align-items:start}.mode-switch small{font-size:.75rem}.mode-switch svg{display:none}.method-check{width:16px;height:16px;font-size:.625rem;margin-top:2px}.example-strip{flex-direction:column;gap:3px;font-size:.8125rem}.example-strip>span{max-width:none}.example-strip>div{margin-left:-8px}.fields{gap:12px}.fields.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.field label{font-size:.8125rem}.unit-field input{padding-right:40px}.unit-field .unit{right:9px;font-size:.75rem}.card-heading h3{font-size:1rem}.card-heading .tag{font-size:.6875rem}.card-body{padding:16px 16px 19px}.card-heading{padding:18px 16px 0}.sensor-row{grid-template-columns:23px 1fr 1.1fr;gap:8px}.layer-card{padding:12px}.section-heading{display:block}.section-heading p{max-width:none;margin-top:12px}.method-grid{grid-template-columns:1fr;gap:20px}.summary-sub{display:none}.reference-item>summary{padding:15px 17px;font-size:.9375rem}.table-wrap{padding-left:12px;padding-right:12px}.method-section{padding-top:30px}.property-stats{font-size:.8125rem;padding:10px;gap:10px}.plan-metrics{gap:7px}.plan-metrics .metric-value{font-size:1.55rem}.result-inner,.result-status,.plan-section{padding:20px}.alert-list{padding-left:20px;padding-right:20px}.layer-derivation{font-size:.75rem}.optional-section>summary{font-size:1rem}.checkbox-label{font-size:.8125rem}footer{padding:22px 20px}footer #save-state{width:100%}}
+@media print{body{background:white;font-size:10pt;color:black}.topbar{background:white;color:black;border:0;padding:0;margin-bottom:12px}.brand{color:#123b32}.brand-sub{color:#555}.topbar nav,.topbar>button,.hero,.mode-switch,.example-strip,.reference-section,.method-section,.result-actions,.sensor-tools,.remove-button,footer,.privacy-note,.text-button,.skip-link,.toast{display:none!important}main>.workspace-heading,main>.calculator-grid{margin:0;max-width:none}.workspace-heading{padding:0 0 12px}.calculator-grid{display:block}.result-column{position:static}.card,.result-card{break-inside:avoid;box-shadow:none;margin-bottom:12px}.input-column{display:block}.result-column{margin-top:16px}.card-body{padding:12px 16px}.card-heading{padding:12px 16px 0}.fields{gap:10px}.result-status,.result-inner,.plan-section{padding:12px 16px}.metric-value{font-size:1.6rem}input,select{border:0;border-bottom:1px solid #ccc;border-radius:0;padding:2px 0;height:28px;background:transparent!important;appearance:none;box-shadow:none;color:black}.unit-field .unit{top:5px}.sensor-row{padding:7px 0}.layer-card{margin:7px 0;padding:8px}.guide-note{padding:10px 0}.print-only{display:block}.input-column .card:last-child{margin-bottom:10px}.optional-section>summary{padding:12px 16px}.hero-copy{display:none}.tag{border:1px solid #ccc;background:white}}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.mobile-results{display:none;text-decoration:none}@media(max-width:800px){.mobile-results{display:inline-flex}}
+
+.language-tabs{display:flex;align-items:center;border:1px solid #6e9180;border-radius:7px;padding:3px;gap:2px;flex-shrink:0}.language-tabs button{border:0;background:transparent;color:#cfe0d5;border-radius:4px;padding:6px 9px;font-size:.8125rem;font-weight:650}.language-tabs button:hover{background:#245342;color:white}.language-tabs button[aria-pressed=true]{background:#dcebd3;color:var(--forest)}
+.closing-guidance{max-width:1264px;margin:0 auto 28px;padding:18px 22px;background:#eef4ef;border:1px solid #cfddd2;border-radius:10px;color:#3e5746;display:flex;gap:10px;align-items:flex-start;font-size:.9rem;line-height:1.65}.closing-guidance strong{color:var(--forest);white-space:nowrap}
+.contact-section{max-width:1264px;margin:0 auto 44px;background:var(--forest);color:white;border-radius:12px;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;gap:35px}.contact-section .section-kicker{color:#cbe3ae}.contact-section h2{font-size:1.55rem;margin:5px 0 8px}.contact-section p{margin:0;color:#d2e0d7;font-size:.9rem;line-height:1.7}.contact-actions{display:flex;flex-direction:column;align-items:flex-start;gap:9px;flex-shrink:0}.contact-button{background:#dcebc8;border-color:#dcebc8;color:var(--forest);min-width:190px}.contact-button:hover{background:white;border-color:white}.profile-link{font-size:.8125rem;color:#c9decf;text-underline-offset:3px}
+@media(max-width:1320px){.closing-guidance,.contact-section{margin-left:28px;margin-right:28px}}
+@media(max-width:1100px){.topbar nav{display:none}.topbar{gap:15px}.language-tabs{margin-left:auto}}
+@media(max-width:800px){.closing-guidance{display:block}.closing-guidance strong{display:block;margin-bottom:4px}.contact-section{align-items:flex-start;flex-direction:column}.contact-actions{width:100%}.contact-button{width:100%}}
+@media(max-width:540px){.language-tabs{order:3;margin-left:0}.language-tabs button{padding:6px 8px}.topbar{flex-wrap:wrap}.topbar .brand{margin-right:auto}.topbar #print-top{display:none}.closing-guidance,.contact-section{margin-left:16px;margin-right:16px}.closing-guidance{padding:16px 18px}.contact-section{padding:23px 20px;margin-bottom:28px}.profile-link{overflow-wrap:anywhere}}
+@media print{.language-tabs{display:none!important}.closing-guidance{margin:12px 0 0;max-width:none;break-inside:avoid;padding:12px 16px}.contact-section{margin:15px 0 0;max-width:none;break-inside:avoid;padding:15px 18px;background:white;color:black;border:1px solid #bbb}.contact-section .section-kicker,.contact-section p,.profile-link{color:#333}.contact-button{display:none}}
+
+  </style>
 </head>
 <body>
   <a href="#calculator" class="skip-link">Skip to calculator</a>
@@ -53,5 +68,880 @@
   <footer><span class="footer-brand">MOIST</span><span id="save-state">Settings save on this device</span></footer>
   <div id="toast" role="status" class="toast" hidden></div>
   <noscript><div class="noscript">Enable JavaScript to use the calculator. The reference methods above remain available.</div></noscript>
+  <script>
+(function (root) {
+  'use strict';
+  const SOILS = [
+    {id:'sand', name:'Sand', sat:36, fc:13, pwp:6, taw:0.84, ksat:118},
+    {id:'loamy_sand', name:'Loamy sand', sat:38, fc:16, pwp:8, taw:0.96, ksat:79},
+    {id:'sandy_loam', name:'Sandy loam', sat:41, fc:22, pwp:10, taw:1.44, ksat:47},
+    {id:'loam', name:'Loam', sat:46, fc:31, pwp:15, taw:1.92, ksat:20},
+    {id:'silt_loam', name:'Silt loam', sat:46, fc:33, pwp:13, taw:2.40, ksat:23},
+    {id:'silt', name:'Silt', sat:43, fc:33, pwp:9, taw:2.88, ksat:20},
+    {id:'sandy_clay_loam', name:'Sandy clay loam', sat:47, fc:32, pwp:20, taw:1.44, ksat:9},
+    {id:'clay_loam', name:'Clay loam', sat:50, fc:39, pwp:23, taw:1.92, ksat:5},
+    {id:'silty_clay_loam', name:'Silty clay loam', sat:52, fc:44, pwp:23, taw:2.52, ksat:6},
+    {id:'sandy_clay', name:'Sandy clay', sat:50, fc:39, pwp:27, taw:1.44, ksat:1},
+    {id:'silty_clay', name:'Silty clay', sat:54, fc:50, pwp:32, taw:2.16, ksat:4},
+    {id:'clay', name:'Clay', sat:55, fc:54, pwp:39, taw:1.80, ksat:1}
+  ];
+  const CROPS = [
+    {id:'citrus', name:'Citrus', min:4, max:5, activeMin:1, activeMax:2, mad:50, activeSource:'UCCE citrus', activeUrl:'https://ucanr.edu/site/uc-master-gardeners-placer-county/article/growing-citrus-sierra-nevada-foothills'},
+    {id:'apple', name:'Apples, cherries, pears', min:3, max:6.5, activeMin:2, activeMax:2, mad:50, activeSource:'UCCE tree fruit', activeUrl:'https://ucanr.edu/sites/default/files/2025-01/406499.pdf#page=3'},
+    {id:'stone', name:'Apricots, peaches, stone fruit', min:3, max:6.5, activeMin:2, activeMax:2, mad:50, activeSource:'UCCE tree fruit', activeUrl:'https://ucanr.edu/sites/default/files/2025-01/406499.pdf#page=3'},
+    {id:'avocado', name:'Avocado', min:1.5, max:3, activeMin:0.7, activeMax:1, mad:70, activeSource:'UCCE avocado', activeUrl:'https://ucanr.edu/blog/topics-subtropics/article/irrigating-avocados-home-garden'},
+    {id:'kiwi', name:'Kiwi', min:2, max:4.3, activeMin:1, activeMax:2, mad:35, activeSource:'OSU Extension kiwi', activeUrl:'https://extension.oregonstate.edu/catalog/pub/pnw507'},
+    {id:'olive', name:'Olive', min:4, max:5.5, activeMin:1.5, activeMax:1.5, mad:65, activeSource:'CDFA FREP olive', activeUrl:'https://www.cdfa.ca.gov/is/ffldrs/frep/FertilizationGuidelines/Olives.html'},
+    {id:'walnut', name:'Walnut', min:5.5, max:7.8, activeMin:2, activeMax:3, mad:50, activeSource:'UCCE walnut', activeUrl:'https://ucanr.edu/sites/default/files/2019-01/Sacramento_Valley_Walnut_News77809.pdf#page=10'},
+    {id:'almond', name:'Almond', min:3, max:5, activeMin:2, activeMax:3, mad:40, activeSource:'Almond Root Zone Study', activeUrl:'https://restoresjr.net/1584___phase-1-almond-root-zone-study-plan-admin-draft-20150629/#page=18'},
+    {id:'pistachio', name:'Pistachio', min:3, max:5, activeMin:3, activeMax:3, mad:40, activeSource:'UCCE pistachio', activeUrl:'https://ucanr.edu/sites/Nut_Crops/files/351892.pdf#page=2'},
+    {id:'grape', name:'Grapes', min:3, max:6.5, activeMin:3, activeMax:3, mad:65, activeSource:'UCCE grapes', activeUrl:'https://ucanr.edu/site/uc-marin-master-gardeners/document/grapes'}
+  ];
+  const TENSIONS = [
+    {id:'sand', name:'Sand or loamy sand', min:40, max:50},
+    {id:'sandy_loam', name:'Sandy loam', min:50, max:70},
+    {id:'loam', name:'Loam', min:60, max:90},
+    {id:'clay', name:'Clay loam or clay', min:90, max:120}
+  ];
+  const GALLONS_PER_INCH_SQFT = 7.48051948051948 / 12;
+  const number = value => value === '' || value === null || value === undefined ? NaN : Number(value);
+  const finite = Number.isFinite;
+  const tensionToCb = (value, unit) => {
+    const n=number(value);
+    if(!finite(n)) return NaN;
+    if(unit==='potential_kpa') return n<=0 ? -n : NaN;
+    if(unit==='potential_mpa') return n<=0 ? -1000*n : NaN;
+    return n>=0 ? n : NaN;
+  };
+  const cbToTension = (n,unit) => unit==='potential_kpa' ? -n : unit==='potential_mpa' ? -n/1000 : n;
+  function defaults(mode='tension') {
+    return {
+      mode, field:'Example orchard', crop:'almond', root:3, mad:40, soil:'sandy_loam',
+      fc:22, pwp:10, sat:41, perLayer:false,
+      vwcUnit:'percent', vwcRule:'mad', customVwc:17.2, refill:100,
+      layers:[{thickness:1,current:16,fc:22,pwp:10,sat:41},{thickness:1,current:17,fc:22,pwp:10,sat:41},{thickness:1,current:18,fc:22,pwp:10,sat:41}],
+      tensionPreset:'sandy_loam', tensionThreshold:50, tensionUnit:'cb', sensorType:'matrix', primary:0,
+      sensors:[{depth:1,reading:55},{depth:2,reading:40},{depth:3,reading:25}],
+      plannedNet:'', representation:'field', wetted:100, efficiency:90,
+      flowMethod:'rate', rate:0.06, rowSpacing:22, treeSpacing:18, emitters:12, emitterFlow:0.5,
+      blockAcres:10, blockGpm:100, example:true
+    };
+  }
+  function evaluate(s) {
+    const errors=[],warnings=[];
+    let result={mode:s.mode, errors, warnings, planErrors:[], reached:false, status:'incomplete'};
+    if(s.mode==='tension') {
+      const threshold=number(s.tensionThreshold);
+      if(!finite(threshold)||threshold<=0) errors.push('Enter a positive irrigation trigger in centibars.');
+      const primary=Number(s.primary);
+      if(!Array.isArray(s.sensors)||!s.sensors.length||!s.sensors[primary]) errors.push('Select an active-root-zone sensor for the trigger.');
+      const converted=(s.sensors||[]).map((sensor,i)=>{
+        const depth=number(sensor.depth),reading=tensionToCb(sensor.reading,s.tensionUnit);
+        if(!finite(depth)||depth<=0) errors.push('Sensor '+(i+1)+': enter a positive installation depth.');
+        if(!finite(reading)) errors.push('Sensor '+(i+1)+': '+(s.tensionUnit.startsWith('potential')?'enter zero or a negative water potential.':'enter zero or a positive tension reading.'));
+        return {depth,reading};
+      });
+      const chosen=converted[primary];
+      if(s.sensorType==='tensiometer'&&((chosen&&chosen.reading>85)||threshold>85)) {
+        errors.push('The selected reading or trigger exceeds 85 cbar. Verify the tensiometer’s rated range; use a suitable sensor for this range.');
+      }
+      if(converted.some(x=>x.reading>100)) warnings.push('A reading exceeds 100 cbar: check crop stress and sensor reliability. This general flag overlaps the supplied clay range; the selected trigger is still used.');
+      if(chosen&&chosen.reading<=10) warnings.push('The supplied guide labels 0–10 cbar as saturated / very wet: no irrigation is normally indicated. Verify drainage and soil conditions.');
+      else if(chosen&&chosen.reading<=20) warnings.push('The supplied guide places 10–20 cbar near field capacity: no irrigation is normally indicated. Field capacity varies with soil.');
+      if(threshold<=20) warnings.push('This custom trigger is within the wet range of the supplied guide. Confirm that it is appropriate for the crop and site.');
+      if(chosen&&converted.some((x,i)=>i!==primary&&x.depth>chosen.depth&&x.reading<=20)&&chosen.reading>=threshold) warnings.push('A deeper sensor is still wet. Review the root profile and refill amount before irrigating.');
+      if(s.sensorType==='tensiometer'&&converted.some((x,i)=>i!==primary&&x.reading>85)) warnings.push('A monitoring sensor exceeds 85 cbar. Check its instrument range before interpreting that reading.');
+      result={...result,threshold,reading:chosen?.reading,sensors:converted,primary};
+      if(!errors.length) {
+        result.reached=chosen.reading>=threshold;
+        result.status=result.reached?'due':'monitor';
+        result.gap=Math.max(0,threshold-chosen.reading);
+        const manual=number(s.plannedNet);
+        if(s.plannedNet!==''&&(!finite(manual)||manual<0)) result.planErrors.push('Enter a nonnegative planned net depth, or leave it blank.');
+        if(finite(manual)&&manual>=0) result.netLocal=manual;
+      }
+    } else {
+      const rootDepth=number(s.root),mad=number(s.mad),refill=number(s.refill);
+      if(!finite(rootDepth)||rootDepth<=0) errors.push('Enter a positive effective root depth.');
+      if(s.vwcRule==='mad'&&(!finite(mad)||mad<=0||mad>=100)) errors.push('MAD must be greater than 0 and less than 100%.');
+      if(!finite(refill)||refill<=0||refill>100) errors.push('The refill target must be greater than 0 and at most 100% of available water.');
+      if(s.vwcRule==='mad'&&finite(mad)&&finite(refill)&&refill<=100-mad) errors.push('Set a refill target wetter than the MAD trigger (available water remaining above '+(100-mad)+'%).');
+      if(!Array.isArray(s.layers)||!s.layers.length) errors.push('Add at least one soil layer.');
+      let totalDepth=0,taw=0,depletion=0,weightedCurrent=0,weightedFc=0,weightedPwp=0,netLocal=0;
+      const layers=(s.layers||[]).map((layer,i)=>{
+        const z=number(layer.thickness),fc=number(s.perLayer?layer.fc:s.fc),pwp=number(s.perLayer?layer.pwp:s.pwp),sat=number(s.perLayer?layer.sat:s.sat);
+        const current=number(layer.current)*(s.vwcUnit==='fraction'?100:1);
+        if(!finite(z)||z<=0) errors.push('Layer '+(i+1)+': enter a positive thickness.');
+        if(![fc,pwp,sat].every(finite)||pwp<0||fc<=pwp||sat<fc||sat>100) errors.push('Layer '+(i+1)+': soil properties must satisfy 0 ≤ PWP < FC ≤ SAT ≤ 100 vol%.');
+        if(!finite(current)||current<0||current>100) errors.push('Layer '+(i+1)+': enter a water content from 0 to 100 vol% (or 0–1 m³/m³).');
+        else if(finite(sat)&&current>sat) errors.push('Layer '+(i+1)+': reading exceeds SAT. Check the reading, calibration, or saturation setting.');
+        const deficit=Math.max(0,(fc-current)/100)*z*12;
+        const capacity=(fc-pwp)/100*z*12;
+        const target=pwp+(fc-pwp)*refill/100;
+        const refillDepth=Math.max(0,(target-current)/100)*z*12;
+        const top=totalDepth;
+        totalDepth+=z;taw+=capacity;depletion+=deficit;
+        weightedCurrent+=current*z;weightedFc+=fc*z;weightedPwp+=pwp*z;netLocal+=refillDepth;
+        return {top,bottom:totalDepth,thickness:z,current,fc,pwp,sat,deficit,capacity,target,refillDepth,trigger:fc-(fc-pwp)*mad/100};
+      });
+      if(finite(rootDepth)&&Math.abs(totalDepth-rootDepth)>0.015) errors.push('Layer thicknesses must add up to the effective root depth ('+rootDepth+' ft); they currently total '+totalDepth.toFixed(2)+' ft.');
+      const meanCurrent=weightedCurrent/totalDepth,meanFc=weightedFc/totalDepth,meanPwp=weightedPwp/totalDepth;
+      let triggerVwc=meanFc-(meanFc-meanPwp)*mad/100;
+      if(s.vwcRule==='custom') {
+        triggerVwc=number(s.customVwc);
+        if(!finite(triggerVwc)||triggerVwc<meanPwp||triggerVwc>=meanFc) errors.push('The custom VWC trigger must be at least the profile mean PWP and below the profile mean FC.');
+        const meanTarget=meanPwp+(meanFc-meanPwp)*refill/100;
+        if(finite(triggerVwc)&&meanTarget<=triggerVwc) errors.push('Set a refill target wetter than the custom VWC trigger.');
+      }
+      if(layers.some(x=>x.current<=x.pwp)) warnings.push('At least one layer is at or below its permanent wilting point. Check the crop and sensor calibration promptly.');
+      if(layers.some(x=>x.current>x.fc)) warnings.push('At least one layer is above field capacity. Its deficit is set to zero; excess water does not cancel a dry layer’s deficit. Review drainage and recent rain or irrigation.');
+      const crop=CROPS.find(c=>c.id===s.crop);
+      if(crop&&rootDepth>crop.max) warnings.push('The entered root depth exceeds the maximum in the supplied crop table. Use a field-verified effective depth.');
+      result={...result,layers,taw,depletion,percentDepletion:depletion/taw*100,raw:taw*mad/100,meanCurrent,meanFc,meanPwp,triggerVwc,totalDepth,netLocal};
+      if(!errors.length) {
+        result.reached=s.vwcRule==='custom'?meanCurrent<=triggerVwc+1e-9:depletion>=taw*mad/100-1e-9;
+        result.status=result.reached?'due':'monitor';
+        result.remaining=Math.max(0,result.raw-depletion);
+      }
+    }
+    if(errors.length) return result;
+    if(finite(result.netLocal)) {
+      const pErrors=result.planErrors;
+      const wetted=s.representation==='local'?number(s.wetted):100,efficiency=number(s.efficiency);
+      if(!finite(wetted)||wetted<=0||wetted>100) pErrors.push('Represented / wetted area must be greater than 0 and at most 100%.');
+      if(!finite(efficiency)||efficiency<=0||efficiency>100) pErrors.push('Application efficiency must be greater than 0 and at most 100%.');
+      const depthErrors=pErrors.length;
+      let rate=NaN,gallonsPerTree,blockGallons;
+      const positive=(v,label)=>{const n=number(v);if(!finite(n)||n<=0)pErrors.push('Enter a positive '+label+'.');return n;};
+      if(s.flowMethod==='rate') rate=positive(s.rate,'measured application rate');
+      if(s.flowMethod==='tree') {
+        const row=positive(s.rowSpacing,'row spacing'),tree=positive(s.treeSpacing,'tree spacing'),emitters=positive(s.emitters,'emitter count'),flow=positive(s.emitterFlow,'flow per emitter');
+        rate=emitters*flow/(row*tree*GALLONS_PER_INCH_SQFT);
+        gallonsPerTree=result.netLocal*wetted/100/(efficiency/100)*row*tree*GALLONS_PER_INCH_SQFT;
+      }
+      if(s.flowMethod==='block') {
+        const acres=positive(s.blockAcres,'block area'),flow=positive(s.blockGpm,'block flow');
+        rate=flow*60/(acres*43560*GALLONS_PER_INCH_SQFT);
+        blockGallons=result.netLocal*wetted/100/(efficiency/100)*acres*43560*GALLONS_PER_INCH_SQFT;
+      }
+      if(!depthErrors) {
+        const net=result.netLocal*wetted/100,gross=net/(efficiency/100);
+        result.plan={net,gross,netLocal:result.netLocal,areaFraction:wetted/100,rate,hours:finite(rate)&&rate>0?gross/rate:undefined,gallonsPerTree,blockGallons};
+      }
+    }
+    return result;
+  }
+  const api={SOILS,CROPS,TENSIONS,defaults,evaluate,number,tensionToCb,cbToTension,GALLONS_PER_INCH_SQFT};
+  root.SoilCalc=api;
+  if(typeof module!=='undefined'&&module.exports) module.exports=api;
+})(globalThis);
+
+  </script>
+  <script>
+(function () {
+  'use strict';
+  const C=SoilCalc, key='rootzone-soil-calculator-v1';
+  let state=C.defaults(),lastResult;
+  try {
+    const saved=JSON.parse(localStorage.getItem(key));
+    if(saved?.version===1&&Array.isArray(saved.state?.layers)&&Array.isArray(saved.state?.sensors)&&['tension','vwc'].includes(saved.state?.mode)){
+      state={...state,...saved.state};
+      delete state.ksat;
+    }
+  } catch (_) {}
+  const $=id=>document.getElementById(id);
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt=(v,places=2)=>Number.isFinite(v)?v.toLocaleString('en-US',{minimumFractionDigits:places,maximumFractionDigits:places}):'—';
+  const plain=v=>Number.isFinite(v)?String(Number(v.toFixed(6))):'';
+  const choose=(a,b)=>a===b?' selected':'';
+  const unitInput=(id,label,value,unit,extra='')=>`<div class="field"><label for="${id}">${label}</label><div class="unit-field"><input id="${id}" type="number" inputmode="decimal" step="any" value="${esc(value)}" ${extra}><span class="unit">${unit}</span></div></div>`;
+  const select=(id,label,value,options)=>`<div class="field"><label for="${id}">${label}</label><select id="${id}" data-model="${id}">${options.map(o=>`<option value="${esc(o[0])}"${choose(value,o[0])}>${esc(o[1])}</option>`).join('')}</select></div>`;
+  const field=(name,label,unit='',extra='')=>unitInput(name,label,state[name],unit,`data-model="${name}" ${extra}`);
+  const card=(title,body,tag='')=>`<section class="card"><div class="card-heading"><h3>${title}</h3>${tag?`<span class="tag">${tag}</span>`:''}</div><div class="card-body">${body}</div></section>`;
+  function persist(){try{localStorage.setItem(key,JSON.stringify({version:1,state}));$('save-state').textContent='Settings saved on this device';}catch(_){$('save-state').textContent='Browser storage unavailable';}}
+  function toast(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').hidden=true,3300);}
+  function resizeLayers(depth){const total=state.layers.reduce((n,x)=>n+C.number(x.thickness),0);if(Number.isFinite(depth)&&depth>0&&total>0)state.layers.forEach(x=>x.thickness=plain(C.number(x.thickness)/total*depth));}
+  function currentCrop(){return C.CROPS.find(x=>x.id===state.crop);}
+  function depthRange(min,max){return Number(min)===Number(max)?String(min):`${min}–${max}`;}
+  function maximumDepth(crop){return `${depthRange(crop.min,crop.max)} ft`;}
+  function activeDepth(c){return`Top ${depthRange(c.activeMin,c.activeMax)} ft`;}
+  function cropNote(){
+    const crop=currentCrop();
+    if(!crop)return 'Use your field-verified crop threshold and measured effective root depth.';
+    return `Reference value: <strong>${crop.mad}% MAD</strong>. See the reference table for maximum effective rooting depths and typical active root zones. Enter your measured effective root depth in the water content method.`;
+  }
+  function commonForm(){return card('Field and crop',`<div class="fields"><div class="field"><label for="field">Field / block name</label><input id="field" data-model="field" type="text" maxlength="120" value="${esc(state.field)}" placeholder="e.g., North almond block"></div>${select('crop','Crop',state.crop,[...C.CROPS.map(x=>[x.id,x.name]),['custom','Other / custom crop']])}</div><p class="field-note">${cropNote()}</p>`);}
+  function tensionForm(){
+    const preset=C.TENSIONS.find(x=>x.id===state.tensionPreset);
+    return card('Set the irrigation trigger',`<div class="fields">${select('tensionPreset','Soil tension preset',state.tensionPreset,[...C.TENSIONS.map(x=>[x.id,`${x.name} (${x.min}–${x.max} cbar)`]),['custom','Custom threshold']])}${field('tensionThreshold','Irrigation trigger','cbar','min="0.01"')}</div><p class="inline-note">${preset?`Supplied range: <strong>${preset.min}–${preset.max} cbar</strong>. Selecting a preset starts at its lower bound. You can edit the trigger to any field-appropriate value.`:'Your custom trigger controls the recommendation. Use a locally verified value for the crop, soil, and growth stage.'}</p><div class="fields" style="margin-top:17px">${select('sensorType','Sensor type',state.sensorType,[['matrix','Granular matrix / resistance'],['tensiometer','Tensiometer'],['other','Other potential sensor']])}${select('tensionUnit','Reading units',state.tensionUnit,[['cb','Tension · cbar (positive)'],['kpa','Tension · kPa (positive)'],['potential_kpa','Water potential · kPa (negative)'],['potential_mpa','Water potential · MPa (negative)']])}</div><p class="help">1 cbar = 1 kPa. Higher tension means drier soil. The trigger always uses positive centibars.</p>`,'Editable')+
+    card('Enter sensor readings',`<p class="help" style="margin-top:0">Select the sensor in the active root zone that will control the irrigation check. Use the deeper readings to review water movement and reserves.</p><div id="sensors-holder">${sensorRows()}</div><div class="sensor-tools"><button class="text-button" type="button" data-action="add-sensor"${state.sensors.length>=6?' disabled':''}>+ Add sensor</button>${state.sensors.length>1?'<button class="remove-button" type="button" data-action="remove-sensor">Remove last sensor</button>':''}</div><p class="field-note">This is soil water potential, not leaf or stem water potential. Sensor readings at different depths are not averaged.</p>`);
+  }
+  function sensorRows(){const unit=state.tensionUnit==='potential_mpa'?'MPa':state.tensionUnit==='cb'?'cbar':'kPa';return state.sensors.map((x,i)=>`<div class="sensor-row${Number(state.primary)===i?' selected':''}"><div class="sensor-select"><input type="radio" name="primarySensor" value="${i}" data-model="primary" aria-label="Use sensor ${i+1} for the irrigation trigger"${Number(state.primary)===i?' checked':''}></div>${unitInput('sensor-depth-'+i,'Sensor '+(i+1)+' depth',x.depth,'ft',`data-sensor="${i}" data-prop="depth" min="0.01"`)}${unitInput('sensor-reading-'+i,'Sensor '+(i+1)+' reading',x.reading,unit,`data-sensor="${i}" data-prop="reading" ${state.tensionUnit.startsWith('potential')?'max="0"':'min="0"'}`)}</div>`).join('');}
+  function soilForm(){
+    const soilOptions=[...C.SOILS.map(soil=>[soil.id,soil.name]),['custom','Custom properties']];
+    const uniformProperties=state.perLayer?'':`
+      <div class="fields three" style="margin-top:17px">
+        ${field('sat','Saturation (SAT)','vol%','min="0" max="100"')}
+        ${field('fc','Field capacity (FC)','vol%','min="0" max="100"')}
+        ${field('pwp','Wilting point (PWP)','vol%','min="0" max="100"')}
+      </div>
+      <div class="property-stats"><span>Total available water <strong id="soil-taw">${fmt((C.number(state.fc)-C.number(state.pwp))*0.12)} in/ft</strong></span></div>`;
+    return card('Choose soil properties',`
+      <div class="fields">
+        ${select('soil','Soil texture',state.soil,soilOptions)}
+        ${field('root','Measured effective root depth','ft','min="0.01"')}
+      </div>
+      <p class="field-note">Enter the effective depth measured or verified in this field. It is the monitored profile used for the water balance, not the deepest possible root or only the shallow active zone.</p>
+      ${uniformProperties}
+      <p class="field-note">FC, PWP, and SAT always use vol%, even when readings use m³/m³.</p>
+      <label class="checkbox-label" style="margin-top:14px"><input type="checkbox" id="perLayer" data-model="perLayer"${state.perLayer?' checked':''}>Use different soil properties in each layer</label>`,'Your soil table');
+  }
+  function vwcForm(){return soilForm()+card('Set the water content trigger',`<div class="fields">${select('vwcRule','Trigger method',state.vwcRule,[['mad','Crop / custom MAD'],['custom','Custom VWC threshold']])}${state.vwcRule==='mad'?field('mad','Allowable depletion (MAD)','%','min="0.01" max="99.99"'):field('customVwc','Custom VWC trigger','vol%','min="0" max="100"')}</div><p id="vwc-trigger-formula" class="inline-note"></p><p class="field-note">${state.vwcRule==='mad'?'The crop sets the starting MAD; editing it uses your custom value. The profile triggers when total depletion reaches MAD.':'The depth-weighted profile mean VWC triggers at or below your custom value. Check individual layers as well.'}</p><div class="fields" style="margin-top:17px">${field('refill','Refill target: available water remaining','%','min="0.01" max="100"')}${select('vwcUnit','Sensor reading units',state.vwcUnit,[['percent','Volumetric percent · vol%'],['fraction','Fraction · m³/m³']])}</div><p class="field-note">100% available water restores field capacity. This is not 100 vol% and not saturation.</p>`,'Editable')+card('Enter readings by soil layer',`<p class="help" style="margin-top:0">Assign each reading to the layer it represents. Thicknesses must total your effective root depth. Each point sensor is assumed to represent its entire assigned layer.</p><div id="layers-holder">${layerRows()}</div><div class="sensor-tools"><button class="text-button" type="button" data-action="add-layer"${state.layers.length>=6?' disabled':''}>+ Add layer</button>${state.layers.length>1?'<button class="remove-button" type="button" data-action="remove-layer">Remove last layer</button>':''}</div><p class="field-note">Adding or removing a layer redistributes the total depth evenly; review thicknesses and enter the new layer’s reading.</p>`);}
+  function layerRows(){let top=0;return state.layers.map((x,i)=>{const end=top+C.number(x.thickness),unit=state.vwcUnit==='fraction'?'m³/m³':'vol%',out=`<div class="layer-card"><div class="layer-top"><strong>Layer ${i+1}</strong><span id="layer-range-${i}">${fmt(top,1)}–${fmt(end,1)} ft</span></div><div class="fields">${unitInput('layer-thickness-'+i,'Represented thickness',x.thickness,'ft',`data-layer="${i}" data-prop="thickness" min="0.01"`)}${unitInput('layer-current-'+i,'Sensor water content',x.current,unit,`data-layer="${i}" data-prop="current" min="0" max="${state.vwcUnit==='fraction'?'1':'100'}"`)}</div>${state.perLayer?`<div class="fields three">${unitInput('layer-sat-'+i,'SAT',x.sat,'vol%',`data-layer="${i}" data-prop="sat" min="0" max="100"`)}${unitInput('layer-fc-'+i,'FC',x.fc,'vol%',`data-layer="${i}" data-prop="fc" min="0" max="100"`)}${unitInput('layer-pwp-'+i,'PWP',x.pwp,'vol%',`data-layer="${i}" data-prop="pwp" min="0" max="100"`)}</div>`:''}<div class="layer-derivation" id="layer-derivation-${i}"></div></div>`;top=end;return out;}).join('');}
+  function systemForm(){return `<details class="card optional-section" id="system-settings"${state.mode==='vwc'||state.plannedNet!==''?' open':''}><summary>Irrigation amount and run time</summary><div class="card-body">${state.mode==='tension'?`<div class="fields">${field('plannedNet','Planned net refill depth','in','min="0"')}<div class="field"><label>Depth source</label><p class="field-note" style="margin:0">Enter a depth from ET, a soil water balance, or your field estimate. Tension is not converted to inches.</p></div></div><div class="divider"></div>`:''}<div class="fields">${select('representation','What do these readings represent?',state.representation,[['field','Whole field profile · 100% area'],['local','Wetted portion only']])}${field('wetted','Represented / wetted ground area','%','min="0.01" max="100"'+(state.representation==='field'?' disabled':''))}</div><p class="field-note">Use a wetted fraction only when readings represent that portion of the ground area. Depth outputs use the whole-field equivalent; local refill is also shown.</p><div class="fields" style="margin-top:17px">${field('efficiency','Application efficiency','%','min="0.01" max="100"')}${select('flowMethod','Run time from',state.flowMethod,[['rate','Measured application rate'],['tree','Tree or vine spacing and emitter flow'],['block','Block acres and measured flow']])}</div><div id="flow-fields" style="margin-top:17px">${flowFields()}</div><p class="field-note">Application rates use the entire irrigated field’s ground area. Efficiency is applied once; this estimate excludes extra leaching, runoff limits, and future crop ET.</p></div></details>`;}
+  function flowFields(){if(state.flowMethod==='tree')return `<div class="fields">${field('rowSpacing','Row spacing','ft','min="0.01"')}${field('treeSpacing','Tree / vine spacing','ft','min="0.01"')}${field('emitters','Emitters per tree / vine','count','min="0.01"')}${field('emitterFlow','Flow per emitter','gph','min="0.001"')}</div>`;if(state.flowMethod==='block')return `<div class="fields">${field('blockAcres','Irrigated block area','acres','min="0.001"')}${field('blockGpm','Measured block flow','gpm','min="0.001"')}</div>`;return `<div class="fields">${field('rate','Measured whole-field application rate','in/hr','min="0.001"')}<div class="field"><label>Use measured system performance</label><p class="field-note" style="margin:0">Enter a field-average rate.</p></div></div>`;}
+  function renderForm(){
+    $('calculator-form').innerHTML=commonForm()+(state.mode==='tension'?tensionForm():vwcForm())+systemForm();
+    for(const m of ['tension','vwc']){$('tab-'+m).setAttribute('aria-selected',String(state.mode===m));$('tab-'+m).tabIndex=state.mode===m?0:-1;}
+    $('input-panel').setAttribute('aria-labelledby','tab-'+state.mode);
+    renderResults();
+  }
+  const statusIcon='<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 5.8v5m0 2v1"/></svg>';
+  function bar(value,trigger,max){const safe=Math.max(max,1),v=Math.max(0,Math.min(100,value/safe*100)),t=Math.max(0,Math.min(100,trigger/safe*100));return `<div class="bar-track"><div class="bar-fill${lastResult.reached?' due':''}" style="width:${v}%"></div><div class="bar-trigger" style="left:${t}%" title="Irrigation trigger"></div></div>`;}
+  function metric(label,value,unit){return `<div><span class="metric-label">${label}</span><div class="metric-value">${value}<small>${unit?' '+unit:''}</small></div></div>`;}
+  function updateDerived(r){
+    if($('soil-taw'))$('soil-taw').textContent=fmt((C.number(state.fc)-C.number(state.pwp))*0.12)+' in/ft';
+    if($('vwc-trigger-formula'))$('vwc-trigger-formula').innerHTML=state.vwcRule==='custom'?`Irrigation check: profile mean ≤ <strong>${fmt(r.triggerVwc,1)} vol%</strong>.`:`At <strong>${fmt(C.number(state.mad),0)}% MAD</strong>, the profile-equivalent VWC trigger is <strong>${fmt(r.triggerVwc,1)} vol%</strong>.`;
+    (r.layers||[]).forEach((l,i)=>{if($('layer-range-'+i))$('layer-range-'+i).textContent=fmt(l.top,1)+'–'+fmt(l.bottom,1)+' ft';if($('layer-derivation-'+i))$('layer-derivation-'+i).textContent=`${fmt(l.deficit)} in deficit · FC ${fmt(l.fc,1)}% · PWP ${fmt(l.pwp,1)}%${state.vwcRule==='mad'?' · MAD trigger '+fmt(l.trigger,1)+'%':''}`;});
+  }
+  function renderResults(){
+    const r=C.evaluate(state);lastResult=r;updateDerived(r);
+    $('entry-state').textContent=state.example?'Example values are loaded. Replace them with field readings.':'Using your entries. Results update as you edit.';
+    let content='';
+    if(r.errors.length){content=`<div class="result-status incomplete"><span class="status-eyebrow">${statusIcon} READING CHECK</span><h3>Complete your inputs</h3><p>Enter valid readings and settings to see the irrigation check.</p></div><div class="alert-list">${r.errors.map(e=>`<div class="alert error">${esc(e)}</div>`).join('')}</div>`;}
+    else {
+      const due=r.reached,title=due?'Irrigation trigger reached':'Below the irrigation trigger';
+      let explanation;
+      if(state.mode==='tension') explanation=due?`Your selected sensor is at or above ${fmt(r.threshold,0)} cbar. Review the other depths and crop condition, then plan irrigation.`:`Your selected sensor is ${fmt(r.gap,1)} cbar below the trigger. Continue monitoring; this reading does not indicate a need to irrigate yet.`;
+      else explanation=due?`${state.vwcRule==='custom'?'Profile mean water content has reached your custom threshold.':'Profile depletion has reached the allowable depletion threshold.'} Review the refill estimate and field conditions.`:`${state.vwcRule==='custom'?'Profile mean water content is above your custom threshold.':'Profile depletion is below your allowable limit.'} Continue monitoring before applying a refill.`;
+      content=`<div class="result-status ${due?'due':'monitor'}"><span class="status-eyebrow">${statusIcon} ${due?'REVIEW IRRIGATION':'KEEP MONITORING'}</span><h3>${title}</h3><p>${explanation}</p></div><div class="result-inner">`;
+      if(state.mode==='tension'){
+        const max=Math.max(140,r.threshold*1.25,...r.sensors.map(x=>x.reading*1.12));
+        content+=`<div class="reading-compare">${metric('Selected sensor',fmt(r.reading,1),'cbar')}${metric('Your trigger',fmt(r.threshold,1),'cbar')}</div><div class="comparison-chart">${bar(r.reading,r.threshold,max)}<div class="chart-scale"><span>0 · wetter</span><span>${fmt(max,0)} cbar · drier</span></div><div class="bar-legend"><span>Sensor ${Number(state.primary)+1} · ${fmt(r.sensors[state.primary].depth,1)} ft</span><span><i class="legend-line"></i> Trigger</span></div></div><div class="profile-heading">Readings through the profile</div>`;
+        r.sensors.forEach((x,i)=>content+=`<div class="profile-row"><span>${fmt(x.depth,1)} ft${i===Number(state.primary)?' *':''}</span>${bar(x.reading,r.threshold,max)}<span>${fmt(x.reading,1)}</span></div>`);
+        content+='<p class="profile-caption">Bars show tension in cbar, not percent depletion. * Sensor used for the irrigation check.</p>';
+      } else {
+        const custom=state.vwcRule==='custom',max=Math.max(100,r.percentDepletion*1.1),trigger=custom?(r.meanFc-r.triggerVwc)/(r.meanFc-r.meanPwp)*100:C.number(state.mad);
+        content+=`<div class="reading-compare">${metric(custom?'Profile mean VWC':'Profile depletion',fmt(custom?r.meanCurrent:r.percentDepletion,1),custom?'vol%':'%')}${metric(custom?'Your VWC trigger':'Your MAD trigger',fmt(custom?r.triggerVwc:C.number(state.mad),1),custom?'vol%':'%')}</div>${bar(r.percentDepletion,trigger,max)}<div class="chart-scale"><span>0% depleted · FC</span><span>${fmt(max,0)}% depleted</span></div><div class="bar-legend"><span>Monitored root zone</span><span><i class="legend-line"></i> Trigger</span></div><div class="mini-metrics"><div><span class="metric-label">Profile water deficit</span><strong>${fmt(r.depletion)} in</strong></div><div><span class="metric-label">Total available water</span><strong>${fmt(r.taw)} in</strong></div></div><div class="profile-heading">Sensor water content by layer</div>`;
+        r.layers.forEach(x=>{const full=x.sat,trigger=custom?r.triggerVwc:x.trigger;content+=`<div class="profile-row"><span>${fmt(x.top,1)}–${fmt(x.bottom,1)} ft</span>${bar(x.current,trigger,full)}<span>${fmt(x.current,1)}%</span></div>`;});
+        content+=`<p class="profile-caption">Layer bars show current vol% against saturation; the tick marks ${custom?'the custom VWC threshold':'each layer’s MAD-equivalent trigger'}. ${custom?'The active rule compares mean VWC; profile depletion is shown for context.':'The active rule uses total profile depletion.'}</p>`;
+      }
+      content+='</div>';
+      if(r.plan){
+        const p=r.plan;
+        content+=`<div class="plan-section"><p class="result-subtitle">${due?'REFILL ESTIMATE':'REFILL SCENARIO · WHEN NEEDED'}</p><div class="plan-metrics">${metric('Net depth',fmt(p.net),'in')}${metric('Gross depth',fmt(p.gross),'in')}${metric('Run time',Number.isFinite(p.hours)?fmt(p.hours,1):'—','hours')}</div><p class="plan-caption">${state.mode==='tension'?'Based on your planned net depth, not calculated from tension.':'To restore '+fmt(C.number(state.refill),0)+'% of available water.'} Depths are whole-field equivalents. ${p.areaFraction<1?`Local refill is <strong>${fmt(p.netLocal)} in</strong> across ${fmt(p.areaFraction*100,0)}% of the ground area. `:''}Efficiency: ${fmt(C.number(state.efficiency),0)}%. Application rate: ${fmt(p.rate,3)} in/hr.${Number.isFinite(p.gallonsPerTree)?`<br><strong>${fmt(p.gallonsPerTree,0)} gallons/tree or vine</strong> gross.`:''}${Number.isFinite(p.blockGallons)?`<br><strong>${fmt(p.blockGallons,0)} gallons/block</strong> gross.`:''}</p>${!due?'<p class="plan-caption"><strong>The trigger has not been reached.</strong> These values describe a potential refill; they do not indicate that irrigation is needed now.</p>':''}</div>`;
+      } else if(state.mode==='tension') content+='<div class="plan-section"><div class="no-plan"><strong>Need inches and run time?</strong><br>Open “Irrigation amount and run time” and enter a planned net depth. Tension alone tells you when, not how much.</div></div>';
+      else content+=`<div class="plan-section"><div class="no-plan"><strong>Local refill estimate: ${fmt(r.netLocal)} in.</strong><br>Complete the system settings for field-equivalent depths and run time.</div></div>`;
+      const alerts=[...r.planErrors,...r.warnings];
+      if(alerts.length)content+='<div class="alert-list">'+alerts.map(a=>`<div class="alert">${esc(a)}</div>`).join('')+'</div>';
+      content+='<div class="result-actions"><button class="button" type="button" id="download-csv">Download CSV</button><button class="button outline" type="button" id="print-report">Print report</button></div>';
+    }
+    $('results').innerHTML='<div class="result-card">'+content+'</div>';
+    clearTimeout(renderResults.announceTimer);
+    renderResults.announceTimer=setTimeout(()=>{$('result-announcement').textContent=r.errors.length?'Complete your inputs. '+r.errors.join(' '):r.reached?'Irrigation trigger reached.':'Below the irrigation trigger.';},400);
+    persist();
+  }
+  function setMode(mode){state.mode=mode;renderForm();}
+  function changeModel(target){
+    const name=target.dataset.model,old=state[name];
+    state[name]=target.type==='checkbox'?target.checked:target.type==='radio'?Number(target.value):target.value;
+    state.example=false;
+    let rebuild=false;
+    if(name==='crop') {const c=currentCrop();if(c)state.mad=c.mad;rebuild=true;}
+    if(name==='soil'){
+      const soil=C.SOILS.find(option=>option.id===state.soil);
+      if(soil){
+        for(const property of ['fc','pwp','sat']){
+          state[property]=soil[property];
+          state.layers.forEach(layer=>layer[property]=soil[property]);
+        }
+      }
+      rebuild=true;
+    }
+    if(['fc','pwp','sat'].includes(name)){
+      state.soil='custom';
+      state.layers.forEach(layer=>layer[name]=state[name]);
+      const soilSelect=$('soil');
+      if(soilSelect)soilSelect.value='custom';
+    }
+    if(name==='tensionPreset'){const t=C.TENSIONS.find(x=>x.id===state.tensionPreset);if(t)state.tensionThreshold=t.min;rebuild=true;}
+    if(name==='tensionThreshold'){state.tensionPreset='custom';if($('tensionPreset'))$('tensionPreset').value='custom';}
+    if(name==='root'){resizeLayers(C.number(state.root));if($('layers-holder'))$('layers-holder').innerHTML=layerRows();}
+    if(name==='perLayer'){if(state.perLayer)state.layers.forEach(l=>{for(const p of ['fc','pwp','sat'])l[p]=state[p];});rebuild=true;}
+    if(name==='tensionUnit'){state.sensors.forEach(s=>{if(s.reading!=='')s.reading=plain(C.cbToTension(C.tensionToCb(s.reading,old),state.tensionUnit));});rebuild=true;}
+    if(name==='vwcUnit'){state.layers.forEach(l=>{if(l.current!=='')l.current=plain(C.number(l.current)*(state.vwcUnit==='fraction'?0.01:100));});rebuild=true;}
+    if(name==='representation'){if(state.representation==='field')state.wetted=100;rebuild=true;}
+    if(['flowMethod','vwcRule','sensorType'].includes(name))rebuild=true;
+    if(rebuild)renderForm();else renderResults();
+  }
+  function handleInput(event){const t=event.target;if(t.tagName==='SELECT')return;if(t.dataset.model){changeModel(t);return;}if(t.dataset.sensor!==undefined){state.sensors[Number(t.dataset.sensor)][t.dataset.prop]=t.value;state.example=false;renderResults();return;}if(t.dataset.layer!==undefined){state.layers[Number(t.dataset.layer)][t.dataset.prop]=t.value;state.example=false;renderResults();}}
+  $('calculator-form').addEventListener('input',handleInput);
+  $('calculator-form').addEventListener('change',event=>{if(event.target.tagName==='SELECT')changeModel(event.target);});
+  $('calculator-form').addEventListener('submit',event=>event.preventDefault());
+  $('calculator-form').addEventListener('click',event=>{
+    const action=event.target.closest('[data-action]')?.dataset.action;if(!action)return;
+    state.example=false;
+    if(action==='add-sensor'&&state.sensors.length<6)state.sensors.push({depth:plain(Math.max(...state.sensors.map(x=>C.number(x.depth)||0))+1),reading:''});
+    if(action==='remove-sensor'&&state.sensors.length>1){state.sensors.pop();state.primary=Math.min(Number(state.primary),state.sensors.length-1);}
+    if(action==='add-layer'&&state.layers.length<6)state.layers.push({thickness:1,current:'',fc:state.fc,pwp:state.pwp,sat:state.sat});
+    if(action==='remove-layer'&&state.layers.length>1)state.layers.pop();
+    if(action.includes('layer'))state.layers.forEach(l=>l.thickness=plain(C.number(state.root)/state.layers.length));
+    renderForm();
+  });
+  document.querySelectorAll('[data-mode]').forEach(b=>{b.addEventListener('click',()=>setMode(b.dataset.mode));b.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const m=e.key==='Home'?'tension':e.key==='End'?'vwc':state.mode==='tension'?'vwc':'tension';setMode(m);$('tab-'+m).focus();}});});
+  $('load-example').addEventListener('click',()=>{state=C.defaults(state.mode);renderForm();toast('Worked example loaded for this method.');});
+  $('clear-readings').addEventListener('click',()=>{state.sensors.forEach(x=>x.reading='');state.layers.forEach(x=>x.current='');state.plannedNet='';state.field='';state.example=false;renderForm();toast('Readings cleared. Your thresholds and soil settings are retained.');});
+  function printReport(){const panel=$('system-settings'),wasOpen=panel.open;panel.open=true;window.print();panel.open=wasOpen;}
+  $('print-top').addEventListener('click',printReport);
+  $('results').addEventListener('click',event=>{if(event.target.closest('#download-csv'))downloadCsv();if(event.target.closest('#print-report'))printReport();});
+  function csvCell(v){let s=String(v??'');if(/^\s*[=+@]/.test(s)||/^\s*-(?!\d|\.)/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
+  function downloadCsv(){
+    const r=lastResult;if(r.errors.length)return;
+    const crop=currentCrop(),soil=C.SOILS.find(x=>x.id===state.soil);
+    const rows=[
+      ['MOIST'],['Field',state.field],['Exported at (UTC)',new Date().toISOString()],
+      ['Values',state.example?'Worked example':'Grower entries'],
+      ['Method',state.mode==='tension'?'Soil water potential / tension':'Volumetric water content'],
+      ['Crop',crop?.name||'Custom crop'],['Crop reference MAD (%)',crop?.mad??'Custom'],
+      ['Maximum effective rooting depth (ft)',crop?depthRange(crop.min,crop.max):'Custom'],
+      ['Typical active root zone (ft)',crop?activeDepth(crop):'Field verification needed'],
+      ['Active-root reference',crop?.activeUrl||'Custom'],
+      ['Status',r.reached?'Irrigation trigger reached':'Below irrigation trigger'],[]
+    ];
+    if(state.mode==='tension'){
+      rows.push(['Sensor type',state.sensorType],['Input units',state.tensionUnit],['Active trigger (cbar)',r.threshold],['Selected sensor',Number(state.primary)+1],['Sensor','Depth (ft)','Input reading','Tension (cbar)','Used for trigger']);
+      state.sensors.forEach((x,i)=>rows.push([i+1,x.depth,x.reading,r.sensors[i].reading,i===Number(state.primary)?'Yes':'No']));
+      rows.push(['Planned net local depth (in)',state.plannedNet]);
+    }else{
+      rows.push(['Soil preset',soil?.name||'Custom properties'],['Soil properties by layer',state.perLayer?'Yes':'No'],['Measured effective root depth (ft)',state.root],['Trigger rule',state.vwcRule],['MAD (%)',state.mad],['Profile-equivalent/custom VWC trigger (vol%)',r.triggerVwc],['Mean VWC (vol%)',r.meanCurrent],['Depletion (%)',r.percentDepletion],['Total deficit (in)',r.depletion],['Total available water (in)',r.taw],['Refill target (available water remaining %)',state.refill],['Reading input units',state.vwcUnit],['Layer','Top (ft)','Bottom (ft)','Thickness (ft)','Input reading','Current VWC (vol%)','SAT (vol%)','FC (vol%)','PWP (vol%)','Deficit (in)','Local refill (in)']);
+      r.layers.forEach((x,i)=>rows.push([i+1,x.top,x.bottom,x.thickness,state.layers[i].current,x.current,x.sat,x.fc,x.pwp,x.deficit,x.refillDepth]));
+    }
+    rows.push([],['Representation',state.representation==='local'?'Wetted portion only':'Whole field profile'],['Represented ground area (%)',state.representation==='local'?state.wetted:100],['Application efficiency (%)',state.efficiency],['Flow method',state.flowMethod]);
+    if(state.flowMethod==='rate')rows.push(['Entered whole-field application rate (in/hr)',state.rate]);
+    if(state.flowMethod==='tree')rows.push(['Row spacing (ft)',state.rowSpacing],['Tree / vine spacing (ft)',state.treeSpacing],['Emitters per tree / vine',state.emitters],['Emitter flow (gph)',state.emitterFlow]);
+    if(state.flowMethod==='block')rows.push(['Block area (acres)',state.blockAcres],['Block flow (gpm)',state.blockGpm]);
+    if(r.plan)rows.push(['Local refill (in)',r.plan.netLocal],['Net field-equivalent depth (in)',r.plan.net],['Gross field-equivalent depth (in)',r.plan.gross],['Whole-field application rate (in/hr)',r.plan.rate],['Run time (hours)',r.plan.hours??''],['Gallons per tree / vine (gross)',r.plan.gallonsPerTree??''],['Block gallons (gross)',r.plan.blockGallons??'']);
+    else if(Number.isFinite(r.netLocal))rows.push(['Local refill estimate (in)',r.netLocal]);
+    rows.push(['Scenario note',r.reached?'Verify field conditions before irrigation.':'The trigger is not reached; any refill amount is a scenario, not a need to irrigate now.']);
+    [...r.planErrors,...r.warnings].forEach(x=>rows.push(['Input check / note',x]));
+    rows.push(['Guide-only notice','This tool is for guidance only. For best results, measure field capacity (FC) in your field and confirm the result using weather information and plant-based measurements.'],['Contact','Moneim Mohamed, UCCE Irrigation and Soils Advisor · amohamed@ucanr.edu'],['Preset provenance','Soil, crop, and tension values supplied by the user.'],['Area method','Wetted fraction is applied once. Efficiency is applied once.'],['Calculation source','https://extension.umn.edu/natural-resources/conservation/agricultural-soil-and-water/irrigation/soil-moisture-sensors-for-irrigation-scheduling']);
+    const csvRows=globalThis.RootzoneI18n?.language==='es'?rows.map(row=>row.map(value=>typeof value==='string'?globalThis.RootzoneI18n.translateText(value):value)):rows;
+    const blob=new Blob(['\uFEFF'+csvRows.map(row=>row.map(csvCell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='MOIST_'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('CSV report downloaded.');
+  }
+  function references(){
+    $('reference-tables').innerHTML=`
+      <details class="reference-item" open>
+        <summary><span>Soil water potential <span class="summary-sub">Tension thresholds · centibars</span></span></summary>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Soil type / interpretation</th><th scope="col" class="num">Tension (cbar)</th><th scope="col">Interpretation</th></tr></thead>
+            <tbody>
+              <tr><td>Saturated soil</td><td class="num">0–10</td><td>No irrigation</td></tr>
+              <tr><td>Field capacity for most soil</td><td class="num">10–20</td><td>No irrigation</td></tr>
+              ${C.TENSIONS.map(preset=>`<tr><td>${preset.name}</td><td class="num">${preset.min}–${preset.max}</td><td>Editable irrigation trigger range</td></tr>`).join('')}
+              <tr><td>Crop water stress in most soil</td><td class="num">&gt;100</td><td>General stress check</td></tr>
+            </tbody>
+          </table>
+          <p class="table-note">The &gt;100 cbar stress flag overlaps the 90–120 cbar clay range. The calculator keeps both and uses your selected threshold for the trigger. Saturation and field capacity ranges are general interpretations, not universal values. Tensiometers may not operate reliably at the higher values.</p>
+        </div>
+      </details>
+      <details class="reference-item">
+        <summary><span>Soil water content <span class="summary-sub">12 texture presets · all supplied values</span></span></summary>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th scope="col">Soil texture</th>
+              <th scope="col" class="num">SAT<br>vol%</th>
+              <th scope="col" class="num">FC<br>vol%</th>
+              <th scope="col" class="num">PWP<br>vol%</th>
+              <th scope="col" class="num">TAW<br>in/ft</th>
+              <th scope="col" class="num">Ksat<br>in/day</th>
+            </tr></thead>
+            <tbody>${C.SOILS.map(soil=>`<tr>
+              <td>${soil.name}</td><td class="num">${soil.sat}</td><td class="num">${soil.fc}</td>
+              <td class="num">${soil.pwp}</td><td class="num">${fmt(soil.taw)}</td><td class="num">${soil.ksat}</td>
+            </tr>`).join('')}</tbody>
+          </table>
+          <p class="table-note">SAT = saturation; FC = field capacity; PWP = permanent wilting point; TAW = total available water, calculated as (FC − PWP) × 0.12 in/ft when FC and PWP use vol%; Ksat = saturated hydraulic conductivity. “Loamy” in the supplied table is labeled “Loam” here.</p>
+        </div>
+      </details>
+      <details class="reference-item">
+        <summary><span>Crop roots and depletion <span class="summary-sub">root depth references · editable MAD</span></span></summary>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th scope="col">Crop</th>
+              <th scope="col" class="num">Maximum effective rooting depth (ft)</th>
+              <th scope="col" class="num">Typical active<br>root zone (ft)</th>
+              <th scope="col" class="num">Allowable depletion<br>non-stress (%) · supplied</th>
+            </tr></thead>
+            <tbody>${C.CROPS.map(crop=>`<tr${crop.id==='almond'?' class="highlight"':''}>
+              <td>${crop.name}</td><td class="num">${maximumDepth(crop)}</td>
+              <td class="num">${activeDepth(crop)}</td><td class="num">${crop.mad}</td>
+            </tr>`).join('')}</tbody>
+          </table>
+          <p class="table-note"><a href="https://www.fao.org/4/X0490e/x0490e0e.htm" target="_blank" rel="noopener noreferrer">FAO-56 Table 22</a> reports ranges of maximum effective rooting depth. The almond row uses a separate California reference of 3–5 ft.</p>
+          <p class="table-note">For walnut, the typical active root zone is the upper 2–3 ft. Actual rooting depth varies with soil, rootstock, crop age, irrigation method, and restrictive layers. Enter your field-measured effective root depth for the water-content calculation. Crop selection supplies a starting MAD value.</p>
+        </div>
+      </details>`;
+  }
+  references();renderForm();
+})();
+
+  </script>
+  <script>
+(function (root) {
+  'use strict';
+  const languageKey='rootzone-language';
+  const exact=new Map([
+    ['Skip to calculator','Ir a la calculadora'],
+    ['MOIST home','Inicio de MOIST'],
+    ['Main navigation','Navegación principal'],
+    ['Calculator','Calculadora'],
+    ['Reference tables','Tablas de referencia'],
+    ['How it works','Cómo funciona'],
+    ['Contact','Contacto'],
+    ['Language','Idioma'],
+    ['Print report','Imprimir informe'],
+    ['FIELD READINGS. PRACTICAL GUIDANCE.','LECTURAS DE CAMPO. GUÍA PRÁCTICA.'],
+    ['Soil Moisture Sensor-Based Calculator','Calculadora basada en sensores de humedad del suelo'],
+    ['Measure at tree and vine roots. Manage with confidence.','Mida en las raíces de árboles y vides. Maneje con confianza.'],
+    ['YOUR IRRIGATION CHECK','SU VERIFICACIÓN DEL RIEGO'],
+    ['Start with your sensor','Comience con su sensor'],
+    ['Inputs stay in this browser','Los datos permanecen en este navegador'],
+    ['Sensor method','Método del sensor'],
+    ['Soil water potential','Potencial de agua del suelo'],
+    ['Tension · centibars / kPa','Tensión · centibares / kPa'],
+    ['Soil water content','Contenido de agua del suelo'],
+    ['Volumetric · vol% / m³/m³','Volumétrico · vol% / m³/m³'],
+    ['View results','Ver resultados'],
+    ['Clear readings','Borrar lecturas'],
+    ['Load example','Cargar ejemplo'],
+    ['Calculation results','Resultados del cálculo'],
+    ['THE STARTING POINTS','LOS PUNTOS DE PARTIDA'],
+    ['Your reference tables','Sus tablas de referencia'],
+    ['Use these tables as starting points for soil properties, crop root depths, and irrigation thresholds.','Use estas tablas como punto de partida para las propiedades del suelo, la profundidad de las raíces de los cultivos y los umbrales de riego.'],
+    ['BEHIND THE NUMBERS','DETRÁS DE LOS NÚMEROS'],
+    ['Two ways to read the root zone','Dos maneras de evaluar la zona radicular'],
+    ['Tension: when to irrigate','Tensión: cuándo regar'],
+    ['Higher tension means drier soil. The selected active-root-zone sensor is compared with your trigger. Other depths provide context and are never silently averaged.','Una tensión mayor indica un suelo más seco. El sensor seleccionado en la zona activa de raíces se compara con su umbral. Las otras profundidades aportan contexto y nunca se promedian automáticamente.'],
+    ['Trigger reached when reading ≥ threshold','Se alcanza el umbral cuando la lectura ≥ umbral'],
+    ['1 cbar = 1 kPa. A potential of −0.050 MPa is a tension of 50 cbar. Tension alone cannot determine inches of water; enter a planned depth from an ET checkbook or other field estimate.','1 cbar = 1 kPa. Un potencial de −0.050 MPa equivale a una tensión de 50 cbar. La tensión por sí sola no determina la lámina de agua; ingrese una lámina planificada obtenida de un balance de ET u otra estimación de campo.'],
+    ['Water content: when and how much','Contenido de agua: cuándo y cuánto'],
+    ['The profile calculation adds water deficits over the layers you define. Soil properties, root depth, MAD, refill target, and sensor representativeness determine the estimate.','El cálculo del perfil suma los déficits de agua de las capas definidas. Las propiedades del suelo, la profundidad de raíces, MAD, la meta de reposición y la representatividad del sensor determinan la estimación.'],
+    ['VWC trigger = FC − (FC − PWP) × MAD / 100','Umbral VWC = FC − (FC − PWP) × MAD / 100'],
+    ['Layer deficit (in) = max(0, FC − reading) / 100 × layer thickness (ft) × 12. Profile depletion = total deficit ÷ total available water. A custom trigger instead compares the depth-weighted mean VWC.','Déficit de la capa (pulg) = máx(0, FC − lectura) / 100 × espesor de la capa (pies) × 12. Agotamiento del perfil = déficit total ÷ agua total disponible. Un umbral personalizado compara el promedio de VWC ponderado por profundidad.'],
+    ['Calculation assumptions and supporting resources','Supuestos del cálculo y recursos de apoyo'],
+    ['Refill:','Reposición:'],
+    ['Area basis:','Base de área:'],
+    ['System flow:','Caudal del sistema:'],
+    ['Reference limits:','Límites de referencia:'],
+    ['Wet and dry layers:','Capas húmedas y secas:'],
+    ['target VWC = PWP + (FC − PWP) × refill fraction. Refill depth sums only positive differences between target and current water content. The default refill target is field capacity (100% available water). You can leave room for rain by choosing a lower target above the irrigation trigger.','VWC objetivo = PWP + (FC − PWP) × fracción de reposición. La lámina de reposición suma únicamente las diferencias positivas entre el objetivo y el contenido actual. El objetivo predeterminado es la capacidad de campo (100% del agua disponible). Puede dejar espacio para lluvia eligiendo un objetivo menor que permanezca por encima del umbral de riego.'],
+    ['a full-field profile uses 100% of the area. When sensors represent only the wetted zone, net field-equivalent depth = local refill × represented area fraction. Gross field-equivalent depth = net depth ÷ application efficiency. Run time = gross depth ÷ measured whole-field application rate. Apply the wetted fraction once.','un perfil de campo completo utiliza el 100% del área. Cuando los sensores representan solo la zona mojada, la lámina neta equivalente del campo = reposición local × fracción de área representada. La lámina bruta equivalente = lámina neta ÷ eficiencia de aplicación. El tiempo de riego = lámina bruta ÷ tasa de aplicación medida para todo el campo. Aplique la fracción mojada una sola vez.'],
+    ['1 inch over 1 square foot = 0.623377 gallons. The per-tree or per-vine rate uses total emitter flow divided by the tree’s or vine’s ground area. Block rate uses measured flow and irrigated block acres.','1 pulgada sobre 1 pie cuadrado = 0.623377 galones. La tasa por árbol o vid usa el caudal total de emisores dividido por el área de suelo del árbol o la vid. La tasa del bloque usa el caudal medido y los acres regados.'],
+    ['texture-based values and crop MAD values are starting assumptions, not guarantees of non-stress conditions. Actual field capacity, rooting depth, stress response, and sensor calibration vary with the field, crop age, stage, soil, and system. For best results, measure FC and PWP in your field and calibrate water-content sensors for the soil and installation. The supplied avocado preset is retained at 70% MAD; confirm a crop-appropriate value locally. Salinity stress is not estimated from these readings.','los valores por textura y los valores MAD del cultivo son supuestos iniciales y no garantizan ausencia de estrés. La capacidad de campo, la profundidad de raíces, la respuesta al estrés y la calibración del sensor varían según el campo, la edad y etapa del cultivo, el suelo y el sistema. Para obtener mejores resultados, mida FC y PWP en su campo y calibre los sensores de contenido de agua para el suelo y la instalación. El valor preestablecido de aguacate se mantiene en 70% MAD; confirme localmente un valor apropiado para el cultivo. Estas lecturas no estiman el estrés por salinidad.'],
+    ['water above field capacity in one layer does not offset a deficit in another. Deficit can exceed 100% of available water if readings fall below PWP. A point sensor is treated as representative of its assigned layer; verify that placement supports this assumption.','el agua por encima de la capacidad de campo en una capa no compensa el déficit de otra. El déficit puede superar el 100% del agua disponible si las lecturas están por debajo de PWP. Se supone que un sensor puntual representa la capa asignada; verifique que la ubicación respalde este supuesto.'],
+    ['UC ANR · Soil Moisture Monitoring with Tensiometers','UC ANR · Monitoreo de la humedad del suelo con tensiómetros'],
+    ['University of Minnesota Extension · Soil moisture sensors for irrigation scheduling','Extensión de la Universidad de Minnesota · Sensores de humedad del suelo para programar el riego'],
+    ['UC ANR · Soil Moisture Sensors','UC ANR · Sensores de humedad del suelo'],
+    ['These resources support the general methods. They are not claimed as the source of the user-supplied preset tables.','Estos recursos respaldan los métodos generales. No se presentan como la fuente de las tablas preestablecidas suministradas por el usuario.'],
+    ['QUESTIONS ABOUT THE CALCULATOR?','¿PREGUNTAS SOBRE LA CALCULADORA?'],
+    ['Ask Moneim Mohamed','Pregunte a Moneim Mohamed'],
+    ['Dr. Abdelmoneim (Moneim) Mohamed · Irrigation and Soils Advisor','Dr. Abdelmoneim (Moneim) Mohamed · Asesor de Riego y Suelos'],
+    ['UC Cooperative Extension · Stanislaus, San Joaquin, and Merced Counties','Extensión Cooperativa de la Universidad de California · Condados de Stanislaus, San Joaquin y Merced'],
+    ['Email a question','Enviar una pregunta por correo'],
+    ['amohamed@ucanr.edu · View UCCE profile','amohamed@ucanr.edu · Ver perfil de UCCE'],
+    ['Guide only.','Solo como guía.'],
+    ['This tool is for guidance only. For best results, measure field capacity (FC) in your field and confirm the result using weather information and plant-based measurements.','Esta herramienta sirve únicamente como guía. Para obtener mejores resultados, mida la capacidad de campo (FC) en su campo y confirme el resultado usando información meteorológica y mediciones del estado hídrico de la planta.'],
+    ['Settings save on this device','La configuración se guarda en este dispositivo'],
+    ['Settings saved on this device','Configuración guardada en este dispositivo'],
+    ['Browser storage unavailable','El almacenamiento del navegador no está disponible'],
+    ['Enable JavaScript to use the calculator. The reference methods above remain available.','Active JavaScript para usar la calculadora. Los métodos de referencia anteriores siguen disponibles.'],
+    ['Field and crop','Campo y cultivo'],
+    ['Field / block name','Nombre del campo / bloque'],
+    ['Example orchard','Huerto de ejemplo'],
+    ['e.g., North almond block','p. ej., bloque norte de almendros'],
+    ['Crop','Cultivo'],
+    ['Other / custom crop','Otro cultivo / personalizado'],
+    ['Use your field-verified crop threshold and measured effective root depth.','Use un umbral del cultivo y una profundidad efectiva de raíces medida y verificada en el campo.'],
+    ['. See the reference table for maximum effective rooting depths and typical active root zones. Enter your measured effective root depth in the water content method.','. Consulte la tabla para ver las profundidades efectivas máximas y las zonas activas típicas de las raíces. Ingrese la profundidad efectiva que midió en su parcela para el método de contenido de agua.'],
+    ['field verification needed','se requiere verificación en campo'],
+    ['Set the irrigation trigger','Establezca el umbral de riego'],
+    ['Soil tension preset','Valor preestablecido de tensión'],
+    ['Custom threshold','Umbral personalizado'],
+    ['Irrigation trigger','Umbral de riego'],
+    ['Your custom trigger controls the recommendation. Use a locally verified value for the crop, soil, and growth stage.','Su umbral personalizado controla la recomendación. Use un valor verificado localmente para el cultivo, el suelo y la etapa de crecimiento.'],
+    ['Sensor type','Tipo de sensor'],
+    ['Granular matrix / resistance','Matriz granular / resistencia'],
+    ['Tensiometer','Tensiómetro'],
+    ['Other potential sensor','Otro sensor de potencial'],
+    ['Reading units','Unidades de lectura'],
+    ['Tension · cbar (positive)','Tensión · cbar (positiva)'],
+    ['Tension · kPa (positive)','Tensión · kPa (positiva)'],
+    ['Water potential · kPa (negative)','Potencial de agua · kPa (negativo)'],
+    ['Water potential · MPa (negative)','Potencial de agua · MPa (negativo)'],
+    ['1 cbar = 1 kPa. Higher tension means drier soil. The trigger always uses positive centibars.','1 cbar = 1 kPa. Una tensión mayor significa un suelo más seco. El umbral siempre usa centibares positivos.'],
+    ['Editable','Editable'],
+    ['Enter sensor readings','Ingrese las lecturas de los sensores'],
+    ['Select the sensor in the active root zone that will control the irrigation check. Use the deeper readings to review water movement and reserves.','Seleccione el sensor en la zona activa de raíces que controlará la verificación del riego. Use las lecturas más profundas para evaluar el movimiento y las reservas de agua.'],
+    ['+ Add sensor','+ Agregar sensor'],
+    ['Remove last sensor','Eliminar el último sensor'],
+    ['This is soil water potential, not leaf or stem water potential. Sensor readings at different depths are not averaged.','Este es el potencial de agua del suelo, no el potencial hídrico de la hoja o el tallo. Las lecturas a diferentes profundidades no se promedian.'],
+    ['Choose soil properties','Elija las propiedades del suelo'],
+    ['Soil texture','Textura del suelo'],
+    ['Custom properties','Propiedades personalizadas'],
+    ['Effective root depth','Profundidad efectiva de raíces'],
+    ['Measured effective root depth','Profundidad efectiva de raíces medida'],
+    ['Enter the effective depth measured or verified in this field. It is the monitored profile used for the water balance, not the deepest possible root or only the shallow active zone.','Ingrese la profundidad efectiva medida o verificada en este campo. Es el perfil monitoreado que se usa para el balance de agua, no la raíz más profunda posible ni solamente la zona activa superficial.'],
+    ['Saturation (SAT)','Saturación (SAT)'],
+    ['Field capacity (FC)','Capacidad de campo (FC)'],
+    ['Wilting point (PWP)','Punto de marchitez (PWP)'],
+    ['Total available water','Agua total disponible'],
+    ['FC, PWP, and SAT always use vol%, even when readings use m³/m³.','FC, PWP y SAT siempre usan vol%, incluso cuando las lecturas usan m³/m³.'],
+    ['Use different soil properties in each layer','Usar diferentes propiedades del suelo en cada capa'],
+    ['Your soil table','Su tabla de suelos'],
+    ['Set the water content trigger','Establezca el umbral de contenido de agua'],
+    ['Trigger method','Método del umbral'],
+    ['Crop / custom MAD','MAD del cultivo / personalizado'],
+    ['Custom VWC threshold','Umbral VWC personalizado'],
+    ['Allowable depletion (MAD)','Agotamiento permitido (MAD)'],
+    ['Custom VWC trigger','Umbral VWC personalizado'],
+    ['The crop sets the starting MAD; editing it uses your custom value. The profile triggers when total depletion reaches MAD.','El cultivo establece el MAD inicial; al editarlo se usa su valor personalizado. El perfil activa el riego cuando el agotamiento total alcanza MAD.'],
+    ['The depth-weighted profile mean VWC triggers at or below your custom value. Check individual layers as well.','El VWC promedio del perfil ponderado por profundidad activa el riego cuando alcanza o baja de su valor personalizado. Revise también cada capa.'],
+    ['Refill target: available water remaining','Meta de reposición: agua disponible restante'],
+    ['Sensor reading units','Unidades de lectura del sensor'],
+    ['Volumetric percent · vol%','Porcentaje volumétrico · vol%'],
+    ['Fraction · m³/m³','Fracción · m³/m³'],
+    ['100% available water restores field capacity. This is not 100 vol% and not saturation.','El 100% de agua disponible restablece la capacidad de campo. No significa 100 vol% ni saturación.'],
+    ['Enter readings by soil layer','Ingrese lecturas por capa de suelo'],
+    ['Assign each reading to the layer it represents. Thicknesses must total your effective root depth. Each point sensor is assumed to represent its entire assigned layer.','Asigne cada lectura a la capa que representa. La suma de los espesores debe coincidir con la profundidad efectiva de raíces. Se supone que cada sensor puntual representa toda la capa asignada.'],
+    ['Represented thickness','Espesor representado'],
+    ['Sensor water content','Contenido de agua del sensor'],
+    ['+ Add layer','+ Agregar capa'],
+    ['Remove last layer','Eliminar la última capa'],
+    ['Adding or removing a layer redistributes the total depth evenly; review thicknesses and enter the new layer’s reading.','Agregar o eliminar una capa redistribuye uniformemente la profundidad total; revise los espesores e ingrese la lectura de la nueva capa.'],
+    ['Irrigation amount and run time','Cantidad de riego y tiempo de operación'],
+    ['Planned net refill depth','Lámina neta de reposición planificada'],
+    ['Depth source','Fuente de la lámina'],
+    ['Enter a depth from ET, a soil water balance, or your field estimate. Tension is not converted to inches.','Ingrese una lámina de ET, un balance de agua del suelo o una estimación de campo. La tensión no se convierte a pulgadas.'],
+    ['What do these readings represent?','¿Qué representan estas lecturas?'],
+    ['Whole field profile · 100% area','Perfil de todo el campo · 100% del área'],
+    ['Wetted portion only','Solo la porción mojada'],
+    ['Represented / wetted ground area','Área de suelo representada / mojada'],
+    ['Use a wetted fraction only when readings represent that portion of the ground area. Depth outputs use the whole-field equivalent; local refill is also shown.','Use una fracción mojada únicamente cuando las lecturas representen esa porción del área. Las láminas muestran el equivalente para todo el campo; también se muestra la reposición local.'],
+    ['Application efficiency','Eficiencia de aplicación'],
+    ['Run time from','Calcular el tiempo con'],
+    ['Measured application rate','Tasa de aplicación medida'],
+    ['Tree or vine spacing and emitter flow','Espaciamiento de árboles o vides y caudal de emisores'],
+    ['Block acres and measured flow','Acres del bloque y caudal medido'],
+    ['Application rates use the entire irrigated field’s ground area. Efficiency is applied once; this estimate excludes extra leaching, runoff limits, and future crop ET.','Las tasas de aplicación usan toda el área de suelo regada. La eficiencia se aplica una sola vez; esta estimación excluye la lixiviación adicional, los límites de escorrentía y la ET futura del cultivo.'],
+    ['Row spacing','Espaciamiento entre hileras'],
+    ['Tree / vine spacing','Espaciamiento entre árboles / vides'],
+    ['Emitters per tree / vine','Emisores por árbol / vid'],
+    ['Flow per emitter','Caudal por emisor'],
+    ['Irrigated block area','Área regada del bloque'],
+    ['Measured block flow','Caudal medido del bloque'],
+    ['Measured whole-field application rate','Tasa de aplicación medida para todo el campo'],
+    ['Use measured system performance','Use el desempeño medido del sistema'],
+    ['Enter a field-average rate.','Ingrese la tasa de aplicación promedio del campo.'],
+    ['Example values are loaded. Replace them with field readings.','Se cargaron valores de ejemplo. Reemplácelos con lecturas de campo.'],
+    ['Using your entries. Results update as you edit.','Se están usando sus datos. Los resultados se actualizan al editar.'],
+    ['READING CHECK','REVISIÓN DE LECTURAS'],
+    ['Complete your inputs','Complete los datos'],
+    ['Enter valid readings and settings to see the irrigation check.','Ingrese lecturas y configuraciones válidas para ver la verificación del riego.'],
+    ['Irrigation trigger reached','Se alcanzó el umbral de riego'],
+    ['Below the irrigation trigger','Por debajo del umbral de riego'],
+    ['REVIEW IRRIGATION','REVISAR EL RIEGO'],
+    ['KEEP MONITORING','CONTINUAR MONITOREANDO'],
+    ['Selected sensor','Sensor seleccionado'],
+    ['Your trigger','Su umbral'],
+    ['0 · wetter','0 · más húmedo'],
+    ['Trigger','Umbral'],
+    ['Readings through the profile','Lecturas a través del perfil'],
+    ['Bars show tension in cbar, not percent depletion. * Sensor used for the irrigation check.','Las barras muestran tensión en cbar, no porcentaje de agotamiento. * Sensor usado para verificar el riego.'],
+    ['Profile mean VWC','VWC promedio del perfil'],
+    ['Profile depletion','Agotamiento del perfil'],
+    ['Your VWC trigger','Su umbral VWC'],
+    ['Your MAD trigger','Su umbral MAD'],
+    ['0% depleted · FC','0% agotado · FC'],
+    ['Monitored root zone','Zona radicular monitoreada'],
+    ['Profile water deficit','Déficit de agua del perfil'],
+    ['Total available water','Agua total disponible'],
+    ['Sensor water content by layer','Contenido de agua del sensor por capa'],
+    ['REFILL ESTIMATE','ESTIMACIÓN DE REPOSICIÓN'],
+    ['REFILL SCENARIO · WHEN NEEDED','ESCENARIO DE REPOSICIÓN · CUANDO SEA NECESARIO'],
+    ['Net depth','Lámina neta'],
+    ['Gross depth','Lámina bruta'],
+    ['Run time','Tiempo de operación'],
+    ['ft','pies'],
+    ['in','pulg'],
+    ['in/day','pulg/día'],
+    ['in/ft','pulg/pie'],
+    ['in/hr','pulg/h'],
+    ['count','núm.'],
+    ['gph','gal/h'],
+    ['gpm','gal/min'],
+    ['hours','horas'],
+    ['gross.','brutos.'],
+    ['The trigger has not been reached.','No se ha alcanzado el umbral.'],
+    ['These values describe a potential refill; they do not indicate that irrigation is needed now.','Estos valores describen una reposición posible; no indican que el riego sea necesario ahora.'],
+    ['Need inches and run time?','¿Necesita la lámina y el tiempo de operación?'],
+    ['Open “Irrigation amount and run time” and enter a planned net depth. Tension alone tells you when, not how much.','Abra “Cantidad de riego y tiempo de operación” e ingrese una lámina neta planificada. La tensión indica cuándo regar, no cuánto aplicar.'],
+    ['Download CSV','Descargar CSV'],
+    ['Soil water potential','Potencial de agua del suelo'],
+    ['Tension thresholds · centibars','Umbrales de tensión · centibares'],
+    ['Soil type / interpretation','Tipo de suelo / interpretación'],
+    ['Tension (cbar)','Tensión (cbar)'],
+    ['Interpretation','Interpretación'],
+    ['Saturated soil','Suelo saturado'],
+    ['No irrigation','No regar'],
+    ['Field capacity for most soil','Capacidad de campo para la mayoría de los suelos'],
+    ['Editable irrigation trigger range','Rango editable del umbral de riego'],
+    ['Crop water stress in most soil','Estrés hídrico del cultivo en la mayoría de los suelos'],
+    ['General stress check','Revisión general del estrés'],
+    ['12 texture presets · all supplied values','12 texturas preestablecidas · todos los valores suministrados'],
+    ['Crop roots and depletion','Raíces del cultivo y agotamiento'],
+    ['Active root','Raíz activa'],
+    ['Typical active','Zona activa típica'],
+    ['root zone (ft)','de raíces (pies)'],
+    ['Allowable depletion','Agotamiento permitido'],
+    ['non-stress (%) · supplied','sin estrés (%) · suministrado'],
+    ['Sand','Arena'],
+    ['Loamy sand','Arena franca'],
+    ['Sandy loam','Franco arenoso'],
+    ['Loam','Franco'],
+    ['Silt loam','Franco limoso'],
+    ['Silt','Limo'],
+    ['Sandy clay loam','Franco arcillo-arenoso'],
+    ['Clay loam','Franco arcilloso'],
+    ['Silty clay loam','Franco arcillo-limoso'],
+    ['Sandy clay','Arcilla arenosa'],
+    ['Silty clay','Arcilla limosa'],
+    ['Clay','Arcilla'],
+    ['Sand or loamy sand','Arena o arena franca'],
+    ['Clay loam or clay','Franco arcilloso o arcilla'],
+    ['Citrus','Cítricos'],
+    ['Apples, cherries, pears','Manzanos, cerezos y perales'],
+    ['Apricots, peaches, stone fruit','Albaricoqueros, durazneros y frutales de hueso'],
+    ['Avocado','Aguacate'],
+    ['Kiwi','Kiwi'],
+    ['Olive','Olivo'],
+    ['Walnut','Nogal'],
+    ['Almond','Almendro'],
+    ['Pistachio','Pistacho'],
+    ['Grapes','Vid'],
+    ['Worked example loaded for this method.','Se cargó el ejemplo para este método.'],
+    ['Readings cleared. Your thresholds and soil settings are retained.','Se borraron las lecturas. Se conservaron los umbrales y la configuración del suelo.'],
+    ['CSV report downloaded.','Se descargó el informe CSV.'],
+    ['Enter a positive irrigation trigger in centibars.','Ingrese un umbral de riego positivo en centibares.'],
+    ['Select an active-root-zone sensor for the trigger.','Seleccione un sensor de la zona activa de raíces para el umbral.'],
+    ['The selected reading or trigger exceeds 85 cbar. Verify the tensiometer’s rated range; use a suitable sensor for this range.','La lectura o el umbral seleccionado supera 85 cbar. Verifique el rango nominal del tensiómetro y use un sensor adecuado para este rango.'],
+    ['A reading exceeds 100 cbar: check crop stress and sensor reliability. This general flag overlaps the supplied clay range; the selected trigger is still used.','Una lectura supera 100 cbar: revise el estrés del cultivo y la confiabilidad del sensor. Esta alerta general se superpone al rango suministrado para arcilla; todavía se usa el umbral seleccionado.'],
+    ['The supplied guide labels 0–10 cbar as saturated / very wet: no irrigation is normally indicated. Verify drainage and soil conditions.','La guía suministrada clasifica 0–10 cbar como saturado / muy húmedo: normalmente no se indica riego. Verifique el drenaje y las condiciones del suelo.'],
+    ['The supplied guide places 10–20 cbar near field capacity: no irrigation is normally indicated. Field capacity varies with soil.','La guía suministrada ubica 10–20 cbar cerca de la capacidad de campo: normalmente no se indica riego. La capacidad de campo varía según el suelo.'],
+    ['This custom trigger is within the wet range of the supplied guide. Confirm that it is appropriate for the crop and site.','Este umbral personalizado está dentro del rango húmedo de la guía suministrada. Confirme que sea apropiado para el cultivo y el sitio.'],
+    ['A deeper sensor is still wet. Review the root profile and refill amount before irrigating.','Un sensor más profundo todavía indica humedad. Revise el perfil radicular y la cantidad de reposición antes de regar.'],
+    ['A monitoring sensor exceeds 85 cbar. Check its instrument range before interpreting that reading.','Un sensor de monitoreo supera 85 cbar. Revise el rango del instrumento antes de interpretar esa lectura.'],
+    ['Enter a nonnegative planned net depth, or leave it blank.','Ingrese una lámina neta planificada no negativa o deje el campo en blanco.'],
+    ['Enter a positive effective root depth.','Ingrese una profundidad efectiva de raíces positiva.'],
+    ['MAD must be greater than 0 and less than 100%.','MAD debe ser mayor que 0 y menor que 100%.'],
+    ['The refill target must be greater than 0 and at most 100% of available water.','La meta de reposición debe ser mayor que 0 y como máximo 100% del agua disponible.'],
+    ['Add at least one soil layer.','Agregue al menos una capa de suelo.'],
+    ['The custom VWC trigger must be at least the profile mean PWP and below the profile mean FC.','El umbral VWC personalizado debe ser al menos el PWP promedio del perfil y menor que el FC promedio del perfil.'],
+    ['Set a refill target wetter than the custom VWC trigger.','Establezca una meta de reposición más húmeda que el umbral VWC personalizado.'],
+    ['At least one layer is at or below its permanent wilting point. Check the crop and sensor calibration promptly.','Al menos una capa está en o por debajo de su punto de marchitez permanente. Revise pronto el cultivo y la calibración del sensor.'],
+    ['At least one layer is above field capacity. Its deficit is set to zero; excess water does not cancel a dry layer’s deficit. Review drainage and recent rain or irrigation.','Al menos una capa está por encima de la capacidad de campo. Su déficit se establece en cero; el exceso de agua no elimina el déficit de una capa seca. Revise el drenaje y la lluvia o el riego recientes.'],
+    ['The entered root depth exceeds the maximum in the supplied crop table. Use a field-verified effective depth.','La profundidad de raíces ingresada supera el máximo de la tabla de cultivos suministrada. Use una profundidad efectiva verificada en el campo.'],
+    ['Represented / wetted area must be greater than 0 and at most 100%.','El área representada / mojada debe ser mayor que 0 y como máximo 100%.'],
+    ['Application efficiency must be greater than 0 and at most 100%.','La eficiencia de aplicación debe ser mayor que 0 y como máximo 100%.'],
+    ['MOIST','MOIST'],
+    ['Field','Campo'],
+    ['Exported at (UTC)','Exportado a las (UTC)'],
+    ['Values','Valores'],
+    ['Worked example','Ejemplo resuelto'],
+    ['Grower entries','Datos del productor'],
+    ['Method','Método'],
+    ['Soil water potential / tension','Potencial de agua del suelo / tensión'],
+    ['Volumetric water content','Contenido volumétrico de agua'],
+    ['Custom crop','Cultivo personalizado'],
+    ['Crop reference MAD (%)','MAD de referencia del cultivo (%)'],
+    ['Maximum effective rooting depth (ft)','Profundidad efectiva máxima de las raíces (pies)'],
+    ['Reference active root depth range (ft)','Rango de profundidad activa de raíces de referencia (pies)'],
+    ['Typical active root zone (ft)','Zona activa típica de raíces (pies)'],
+    ['Active-root reference','Referencia de raíces activas'],
+    ['Status','Estado'],
+    ['Below irrigation trigger','Por debajo del umbral de riego'],
+    ['Input units','Unidades de entrada'],
+    ['Active trigger (cbar)','Umbral activo (cbar)'],
+    ['Depth (ft)','Profundidad (pies)'],
+    ['Input reading','Lectura ingresada'],
+    ['Used for trigger','Usado para el umbral'],
+    ['Yes','Sí'],
+    ['No','No'],
+    ['Planned net local depth (in)','Lámina neta local planificada (pulg)'],
+    ['Soil preset','Suelo preestablecido'],
+    ['Soil properties by layer','Propiedades del suelo por capa'],
+    ['Effective root depth (ft)','Profundidad efectiva de raíces (pies)'],
+    ['Measured effective root depth (ft)','Profundidad efectiva de raíces medida (pies)'],
+    ['Trigger rule','Regla del umbral'],
+    ['Profile-equivalent/custom VWC trigger (vol%)','Umbral VWC equivalente del perfil / personalizado (vol%)'],
+    ['Mean VWC (vol%)','VWC promedio (vol%)'],
+    ['Depletion (%)','Agotamiento (%)'],
+    ['Total deficit (in)','Déficit total (pulg)'],
+    ['Total available water (in)','Agua total disponible (pulg)'],
+    ['Refill target (available water remaining %)','Meta de reposición (agua disponible restante %)'],
+    ['Reading input units','Unidades de lectura ingresadas'],
+    ['Top (ft)','Parte superior (pies)'],
+    ['Bottom (ft)','Parte inferior (pies)'],
+    ['Thickness (ft)','Espesor (pies)'],
+    ['Current VWC (vol%)','VWC actual (vol%)'],
+    ['Deficit (in)','Déficit (pulg)'],
+    ['Local refill (in)','Reposición local (pulg)'],
+    ['Representation','Representación'],
+    ['Whole field profile','Perfil de todo el campo'],
+    ['Represented ground area (%)','Área de suelo representada (%)'],
+    ['Flow method','Método de caudal'],
+    ['Entered whole-field application rate (in/hr)','Tasa de aplicación ingresada para todo el campo (pulg/h)'],
+    ['Row spacing (ft)','Espaciamiento entre hileras (pies)'],
+    ['Tree / vine spacing (ft)','Espaciamiento entre árboles / vides (pies)'],
+    ['Emitter flow (gph)','Caudal del emisor (gal/h)'],
+    ['Block area (acres)','Área del bloque (acres)'],
+    ['Block flow (gpm)','Caudal del bloque (gal/min)'],
+    ['Net field-equivalent depth (in)','Lámina neta equivalente del campo (pulg)'],
+    ['Gross field-equivalent depth (in)','Lámina bruta equivalente del campo (pulg)'],
+    ['Whole-field application rate (in/hr)','Tasa de aplicación para todo el campo (pulg/h)'],
+    ['Run time (hours)','Tiempo de operación (horas)'],
+    ['Gallons per tree / vine (gross)','Galones por árbol / vid (bruto)'],
+    ['Block gallons (gross)','Galones del bloque (bruto)'],
+    ['Local refill estimate (in)','Estimación de reposición local (pulg)'],
+    ['Scenario note','Nota del escenario'],
+    ['Verify field conditions before irrigation.','Verifique las condiciones del campo antes de regar.'],
+    ['The trigger is not reached; any refill amount is a scenario, not a need to irrigate now.','No se ha alcanzado el umbral; cualquier cantidad de reposición es un escenario y no indica la necesidad de regar ahora.'],
+    ['Input check / note','Revisión de datos / nota'],
+    ['Guide-only notice','Aviso de uso como guía'],
+    ['Moneim Mohamed, UCCE Irrigation and Soils Advisor · amohamed@ucanr.edu','Moneim Mohamed, Asesor de Riego y Suelos de UCCE · amohamed@ucanr.edu'],
+    ['Preset provenance','Procedencia de los valores preestablecidos'],
+    ['Soil, crop, and tension values supplied by the user.','Valores de suelo, cultivo y tensión suministrados por el usuario.'],
+    ['Area method','Método de área'],
+    ['Wetted fraction is applied once. Efficiency is applied once.','La fracción mojada se aplica una vez. La eficiencia se aplica una vez.'],
+    ['Calculation source','Fuente del cálculo'],
+    ['root depth references · editable MAD','profundidades de raíces de referencia · MAD editable'],
+    ['reports ranges of maximum effective rooting depth. The almond row uses a separate California reference of 3–5 ft.','presenta rangos de profundidad efectiva máxima de las raíces. Para el almendro se usa una referencia de California de 3–5 pies.'],
+    ['For walnut, the typical active root zone is the upper 2–3 ft. Actual rooting depth varies with soil, rootstock, crop age, irrigation method, and restrictive layers. Enter your field-measured effective root depth for the water-content calculation. Crop selection supplies a starting MAD value.','En el nogal, la zona activa típica de las raíces abarca los primeros 2–3 pies. La profundidad real varía según el suelo, el portainjerto, la edad del cultivo, el método de riego y las capas restrictivas. En el método de contenido de agua, ingrese la profundidad efectiva de raíces que midió en su parcela. Al seleccionar el cultivo se establece un valor inicial de MAD.'],
+    ['FAO-56 Table 22','Tabla 22 de FAO-56']
+  ]);
+
+  const patterns=[
+    [/^Reference value:\s*$/,'Valor de referencia:'],
+    [/^Supplied range:\s*$/,'Rango suministrado:'],
+    [/^Selecting a preset starts at its lower bound\. You can edit the trigger to any field-appropriate value\.$/,'Al seleccionar un valor preestablecido se usa inicialmente su límite inferior. Puede editar el umbral con un valor apropiado para el campo.'],
+    [/^Use sensor (\d+) for the irrigation trigger$/,(m,n)=>`Usar el sensor ${n} para el umbral de riego`],
+    [/^Sensor (\d+) depth$/,(m,n)=>`Profundidad del sensor ${n}`],
+    [/^Sensor (\d+) reading$/,(m,n)=>`Lectura del sensor ${n}`],
+    [/^Layer (\d+)$/,(m,n)=>`Capa ${n}`],
+    [/^Top (\d+(?:\.\d+)?)(?:–(\d+(?:\.\d+)?))? ft$/,(m,a,b)=>`Primeros ${a}${b?`–${b}`:''} pies`],
+    [/^(\d+(?:\.\d+)?)–(\d+(?:\.\d+)?) ft$/,(m,a,b)=>`${a}–${b} pies`],
+    [/^(\d+(?:\.\d+)?) ft$/,(m,a)=>`${a} pies`],
+    [/^([0-9.]+) in$/,(m,n)=>`${n} pulg`],
+    [/^([0-9.]+) in\/day$/,(m,n)=>`${n} pulg/día`],
+    [/^([0-9.]+) in\/ft$/,(m,n)=>`${n} pulg/pie`],
+    [/^([0-9.]+) in\/hr$/,(m,n)=>`${n} pulg/h`],
+    [/^(.+) \((\d+)–(\d+) cbar\)$/,(m,name,a,b)=>`${exact.get(name)||name} (${a}–${b} cbar)`],
+    [/^([0-9.]+) in deficit · FC ([0-9.]+)% · PWP ([0-9.]+)%(?: · MAD trigger ([0-9.]+)%)?$/,(m,d,fc,pwp,mad)=>`${d} pulg de déficit · FC ${fc}% · PWP ${pwp}%${mad?` · umbral MAD ${mad}%`:''}`],
+    [/^Irrigation check: profile mean ≤\s*$/,'Verificación del riego: promedio del perfil ≤'],
+    [/^At\s*$/,'Con'],
+    [/^, the profile-equivalent VWC trigger is\s*$/,', el umbral VWC equivalente del perfil es'],
+    [/^Your selected sensor is at or above (.+) cbar\. Review the other depths and crop condition, then plan irrigation\.$/,(m,n)=>`El sensor seleccionado está en o por encima de ${n} cbar. Revise las otras profundidades y el estado del cultivo antes de planificar el riego.`],
+    [/^Your selected sensor is (.+) cbar below the trigger\. Continue monitoring; this reading does not indicate a need to irrigate yet\.$/,(m,n)=>`El sensor seleccionado está ${n} cbar por debajo del umbral. Continúe monitoreando; esta lectura todavía no indica la necesidad de regar.`],
+    [/^Profile mean water content has reached your custom threshold\. Review the refill estimate and field conditions\.$/,'El contenido de agua promedio del perfil alcanzó su umbral personalizado. Revise la estimación de reposición y las condiciones del campo.'],
+    [/^Profile depletion has reached the allowable depletion threshold\. Review the refill estimate and field conditions\.$/,'El agotamiento del perfil alcanzó el umbral de agotamiento permitido. Revise la estimación de reposición y las condiciones del campo.'],
+    [/^Profile mean water content is above your custom threshold\. Continue monitoring before applying a refill\.$/,'El contenido de agua promedio del perfil está por encima del umbral personalizado. Continúe monitoreando antes de aplicar una reposición.'],
+    [/^Profile depletion is below your allowable limit\. Continue monitoring before applying a refill\.$/,'El agotamiento del perfil está por debajo del límite permitido. Continúe monitoreando antes de aplicar una reposición.'],
+    [/^(.+) cbar · drier$/,(m,n)=>`${n} cbar · más seco`],
+    [/^Sensor (\d+) · (.+) ft$/,(m,n,d)=>`Sensor ${n} · ${d} pies`],
+    [/^(.+)% depleted$/,(m,n)=>`${n}% agotado`],
+    [/^Layer bars show current vol% against saturation; the tick marks the custom VWC threshold\. The active rule compares mean VWC; profile depletion is shown for context\.$/,'Las barras de las capas muestran el vol% actual respecto a la saturación; la marca indica el umbral VWC personalizado. La regla activa compara el VWC promedio; el agotamiento del perfil se muestra como contexto.'],
+    [/^Layer bars show current vol% against saturation; the tick marks each layer’s MAD-equivalent trigger\. The active rule uses total profile depletion\.$/,'Las barras de las capas muestran el vol% actual respecto a la saturación; la marca indica el umbral equivalente a MAD de cada capa. La regla activa usa el agotamiento total del perfil.'],
+    [/^Based on your planned net depth, not calculated from tension\.$/,'Basado en la lámina neta planificada; no se calcula a partir de la tensión.'],
+    [/^To restore (.+)% of available water\.$/,(m,n)=>`Para restablecer ${n}% del agua disponible.`],
+    [/^Depths are whole-field equivalents\.\s*$/,'Las láminas son equivalentes para todo el campo.'],
+    [/^Local refill is\s*$/,'La reposición local es'],
+    [/^across (.+)% of the ground area\.\s*$/,(m,n)=>`en ${n}% del área del suelo.`],
+    [/^Efficiency: (.+)%\. Application rate: (.+) in\/hr\.$/,(m,e,r)=>`Eficiencia: ${e}%. Tasa de aplicación: ${r} pulg/h.`],
+    [/^To restore (.+)% of available water\. Depths are whole-field equivalents\. Efficiency: (.+)%\. Application rate: (.+) in\/hr\.$/,(m,w,e,r)=>`Para restablecer ${w}% del agua disponible. Las láminas son equivalentes para todo el campo. Eficiencia: ${e}%. Tasa de aplicación: ${r} pulg/h.`],
+    [/^(.+) gallons\/tree or vine$/,(m,n)=>`${n} galones/árbol o vid`],
+    [/^(.+) gallons\/block$/,(m,n)=>`${n} galones/bloque`],
+    [/^Local refill estimate: (.+) in\.$/,(m,n)=>`Estimación de reposición local: ${n} pulg.`],
+    [/^Complete the system settings for field-equivalent depths and run time\.$/,'Complete la configuración del sistema para obtener las láminas equivalentes del campo y el tiempo de operación.'],
+    [/^Enter a positive (.+)\.$/,(m,label)=>`Ingrese un valor positivo para ${exact.get(label)||label}.`],
+    [/^Sensor (\d+): enter a positive installation depth\.$/,(m,n)=>`Sensor ${n}: ingrese una profundidad de instalación positiva.`],
+    [/^Sensor (\d+): enter zero or a negative water potential\.$/,(m,n)=>`Sensor ${n}: ingrese cero o un potencial de agua negativo.`],
+    [/^Sensor (\d+): enter zero or a positive tension reading\.$/,(m,n)=>`Sensor ${n}: ingrese cero o una lectura de tensión positiva.`],
+    [/^Layer (\d+): enter a positive thickness\.$/,(m,n)=>`Capa ${n}: ingrese un espesor positivo.`],
+    [/^Layer (\d+): soil properties must satisfy 0 ≤ PWP < FC ≤ SAT ≤ 100 vol%\.$/,(m,n)=>`Capa ${n}: las propiedades del suelo deben cumplir 0 ≤ PWP < FC ≤ SAT ≤ 100 vol%.`],
+    [/^Layer (\d+): enter a water content from 0 to 100 vol% \(or 0–1 m³\/m³\)\.$/,(m,n)=>`Capa ${n}: ingrese un contenido de agua de 0 a 100 vol% (o 0–1 m³/m³).`],
+    [/^Layer (\d+): reading exceeds SAT\. Check the reading, calibration, or saturation setting\.$/,(m,n)=>`Capa ${n}: la lectura supera SAT. Revise la lectura, la calibración o el valor de saturación.`],
+    [/^Layer thicknesses must add up to the effective root depth \((.+) ft\); they currently total (.+) ft\.$/,(m,a,b)=>`La suma de los espesores debe ser igual a la profundidad efectiva de raíces (${a} pies); actualmente suma ${b} pies.`],
+    [/^Set a refill target wetter than the MAD trigger \(available water remaining above (.+)%\)\.$/,(m,n)=>`Establezca una meta de reposición más húmeda que el umbral MAD (agua disponible restante superior a ${n}%).`],
+    [/^The >100 cbar stress flag overlaps the 90–120 cbar clay range\..*$/,'La alerta de estrés >100 cbar se superpone al rango de 90–120 cbar para arcilla. La calculadora conserva ambos y usa el umbral seleccionado. Los rangos de saturación y capacidad de campo son interpretaciones generales, no valores universales. Los tensiómetros pueden no funcionar de manera confiable en los valores más altos.'],
+    [/^SAT = saturation; FC = field capacity; PWP = permanent wilting point; TAW = total available water, calculated as.*$/,'SAT = saturación; FC = capacidad de campo; PWP = punto de marchitez permanente; TAW = agua total disponible, calculada como (FC − PWP) × 0.12 pulg/pie cuando FC y PWP usan vol%; Ksat = conductividad hidráulica saturada. “Loamy” en la tabla suministrada se denomina “Loam” aquí.'],
+    [/^These are the supplied maximum depth ranges and allowable depletion values\..*$/,'Estos son los rangos máximos de profundidad y los valores de agotamiento permitido suministrados. No garantizan condiciones sin estrés. El cultivo seleccionado inicializa MAD y el extremo inferior de su rango de profundidad; las raíces activas reales deben verificarse en el campo, especialmente en árboles y vides jóvenes. Todos los valores se pueden personalizar.']
+  ];
+
+  function translateText(value){
+    if(typeof value!=='string') return value;
+    const leading=value.match(/^\s*/)?.[0]||'',trailing=value.match(/\s*$/)?.[0]||'',trimmed=value.trim();
+    if(!trimmed) return value;
+    let translated=exact.get(trimmed);
+    if(!translated){for(const [pattern,replacement] of patterns){if(pattern.test(trimmed)){translated=typeof replacement==='function'?trimmed.replace(pattern,replacement):replacement;break;}}}
+    return translated===undefined?value:leading+translated+trailing;
+  }
+  function translateAttributes(element){
+    for(const attr of ['aria-label','title','placeholder']){
+      if(element.hasAttribute?.(attr)) element.setAttribute(attr,translateText(element.getAttribute(attr)));
+    }
+    if(element.id==='field'&&element.value==='Example orchard') element.value='Huerto de ejemplo';
+    if(element.matches?.('a[href^="mailto:amohamed@ucanr.edu"]')) element.href='mailto:amohamed@ucanr.edu?subject=Pregunta%20sobre%20MOIST';
+  }
+  function translateTree(node){
+    if(!node) return;
+    if(node.nodeType===3){const parent=node.parentElement;if(parent&&!['SCRIPT','STYLE','NOSCRIPT'].includes(parent.tagName))node.nodeValue=translateText(node.nodeValue);return;}
+    if(node.nodeType!==1&&node.nodeType!==9) return;
+    if(node.nodeType===1)translateAttributes(node);
+    const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);let textNode;
+    while((textNode=walker.nextNode())){const parent=textNode.parentElement;if(parent&&!['SCRIPT','STYLE','NOSCRIPT'].includes(parent.tagName))textNode.nodeValue=translateText(textNode.nodeValue);}
+    node.querySelectorAll?.('[aria-label],[title],[placeholder],a[href^="mailto:amohamed@ucanr.edu"]').forEach(translateAttributes);
+  }
+  const language=(()=>{try{return localStorage.getItem(languageKey)==='es'?'es':'en';}catch(_){return'en';}})();
+  const api={language,translateText};
+  root.RootzoneI18n=api;
+  if(typeof module!=='undefined'&&module.exports){module.exports={translateText,exact,patterns};return;}
+  document.documentElement.lang=language;
+  document.querySelectorAll('[data-language]').forEach(button=>{
+    button.setAttribute('aria-pressed',String(button.dataset.language===language));
+    button.addEventListener('click',()=>{try{localStorage.setItem(languageKey,button.dataset.language);}catch(_){}location.reload();});
+  });
+  if(language==='es'){
+    document.title='MOIST';
+    const description=document.querySelector('meta[name="description"]');
+    if(description)description.content='Calculadora de riego basada en datos de sensores de humedad del suelo, con umbrales editables y estimaciones de reposición y tiempo de riego.';
+    translateTree(document.body);
+    const observer=new MutationObserver(mutations=>mutations.forEach(mutation=>mutation.addedNodes.forEach(translateTree)));
+    observer.observe(document.body,{childList:true,subtree:true});
+  }
+})(globalThis);
+
+  </script>
 </body>
 </html>
